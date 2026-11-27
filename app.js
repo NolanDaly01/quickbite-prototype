@@ -104,6 +104,13 @@
   const groceryList = document.getElementById("grocery-list");
   const groceryEmpty = document.getElementById("grocery-empty");
   const groceryMessage = document.getElementById("grocery-message");
+  const recipeDialog = document.getElementById("recipe-dialog");
+  const recipeDialogTitle = document.getElementById("recipe-dialog-title");
+  const recipeDialogImage = document.getElementById("recipe-dialog-image");
+  const recipeDialogCredit = document.getElementById("recipe-dialog-credit");
+  const recipeDialogDescription = document.getElementById("recipe-dialog-description");
+  const recipeDialogIngredients = document.getElementById("recipe-dialog-ingredients");
+  const recipeDialogDirections = document.getElementById("recipe-dialog-directions");
 
   function addRecipePhoto(card, item) {
     const image = document.createElement("img");
@@ -121,6 +128,38 @@
     credit.rel = "noopener noreferrer";
     credit.textContent = "Photo: " + item.photo.credit + " (" + item.photo.license + ")";
     card.appendChild(credit);
+  }
+
+  function openRecipeDetails(item) {
+    recipeDialogTitle.textContent = item.name;
+    recipeDialogImage.src = item.photo.url;
+    recipeDialogImage.alt = item.photo.alt;
+    recipeDialogCredit.href = item.photo.source;
+    recipeDialogCredit.textContent = "Photo: " + item.photo.credit + " (" + item.photo.license + ")";
+    recipeDialogDescription.textContent = item.description;
+    recipeDialogIngredients.replaceChildren.apply(recipeDialogIngredients, item.ingredients.map(function (ingredient) {
+      const listItem = document.createElement("li");
+      listItem.textContent = ingredient;
+      return listItem;
+    }));
+    recipeDialogDirections.replaceChildren.apply(recipeDialogDirections, item.directions.map(function (direction) {
+      const listItem = document.createElement("li");
+      listItem.textContent = direction;
+      return listItem;
+    }));
+    recipeDialog.showModal();
+  }
+
+  function makeRecipeDetailButton(item) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "button secondary";
+    button.textContent = "View recipe";
+    button.setAttribute("aria-label", "View ingredients and directions for " + item.name);
+    button.addEventListener("click", function () {
+      openRecipeDetails(item);
+    });
+    return button;
   }
 
   function makeCard(item, savedView) {
@@ -149,7 +188,11 @@
       toggleSaved(item.id);
     });
 
-    card.append(tag, title, text, button);
+    const actions = document.createElement("div");
+    actions.className = "recipe-card-actions";
+    actions.append(makeRecipeDetailButton(item), button);
+
+    card.append(tag, title, text, actions);
     return card;
   }
 
@@ -286,7 +329,9 @@
       });
     }
 
-    card.append(title, haveText, shoppingTitle, shoppingList);
+    const actions = document.createElement("div");
+    actions.className = "recipe-card-actions";
+    actions.appendChild(makeRecipeDetailButton(item));
     if (missing.length > 0) {
       const addButton = document.createElement("button");
       addButton.type = "button";
@@ -295,8 +340,9 @@
       addButton.addEventListener("click", function () {
         addGroceryItems(missing);
       });
-      card.appendChild(addButton);
+      actions.appendChild(addButton);
     }
+    card.append(title, haveText, shoppingTitle, shoppingList, actions);
     return card;
   }
 

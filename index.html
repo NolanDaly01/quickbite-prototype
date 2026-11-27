@@ -193,6 +193,31 @@
 
   </main>
 
+  <dialog id="recipe-dialog" class="recipe-dialog" aria-labelledby="recipe-dialog-title">
+    <div class="recipe-dialog-header">
+      <div>
+        <p class="eyebrow">Recipe details</p>
+        <h2 id="recipe-dialog-title"></h2>
+      </div>
+      <form method="dialog">
+        <button class="dialog-close" type="submit" aria-label="Close recipe details">×</button>
+      </form>
+    </div>
+    <img id="recipe-dialog-image" class="recipe-dialog-image" alt="">
+    <a id="recipe-dialog-credit" class="photo-credit" target="_blank" rel="noopener noreferrer"></a>
+    <p id="recipe-dialog-description" class="recipe-dialog-description"></p>
+    <div class="recipe-detail-columns">
+      <section aria-labelledby="recipe-ingredients-heading">
+        <h3 id="recipe-ingredients-heading">Ingredients</h3>
+        <ul id="recipe-dialog-ingredients"></ul>
+      </section>
+      <section aria-labelledby="recipe-directions-heading">
+        <h3 id="recipe-directions-heading">Directions</h3>
+        <ol id="recipe-dialog-directions"></ol>
+      </section>
+    </div>
+  </dialog>
+
   <!-- Keep this footer. Your site must say it is a student project. -->
   <footer class="site-footer">
     <p>Student prototype for BSAD 281 at St. Francis Xavier University. Not a real company — all data is fictional.</p>
