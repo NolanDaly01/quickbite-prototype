@@ -403,6 +403,73 @@ h2 { line-height: 1.2; }
 }
 #explore > .muted,
 #saved > .muted { margin-top: 0; }
+#about > .eyebrow { margin-bottom: 10px; }
+#about > h1 { margin-top: 0; }
+.about-lead {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.12rem;
+  line-height: 1.8;
+}
+.about-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 30px;
+  margin: 38px 0 58px;
+  padding: clamp(24px, 5vw, 46px);
+  border: 1px solid #f1dfcf;
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 100% 0%, #fff0df 0, transparent 48%),
+    linear-gradient(135deg, #fff 0%, #fff8f1 100%);
+  box-shadow: 0 18px 48px rgb(92 54 28 / 7%);
+}
+.about-banner .eyebrow { margin-bottom: 8px; }
+.about-banner h2 {
+  max-width: 620px;
+  margin: 0 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.about-banner > div > p:last-child {
+  max-width: 680px;
+  margin: 0;
+  color: var(--muted);
+}
+.about-mark {
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border-radius: 24px;
+  background: #fff0e2;
+  color: var(--brand);
+  font-size: 2.8rem;
+}
+.about-heading { margin-bottom: 24px; }
+.about-steps { margin-bottom: 58px; }
+.about-steps .card h3,
+.about-details .card h3 {
+  margin: 0 0 8px;
+  font-size: 1.16rem;
+}
+.about-steps .card p,
+.about-details .card p:not(.eyebrow) { color: var(--muted); }
+.about-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.about-details .card { padding: clamp(22px, 4vw, 32px); }
+.about-details .eyebrow { margin-bottom: 12px; }
+.about-details .text-link { display: inline-block; margin-top: 8px; }
+.about-note {
+  background: linear-gradient(135deg, #fff 0%, #fff4e9 100%);
+}
 #grocery-list {
   max-width: 600px;
   padding: 0;
@@ -429,6 +496,7 @@ h2 { line-height: 1.2; }
   .hero-copy { max-width: 620px; }
   .hero-visual { height: min(58vw, 430px); min-height: 280px; }
   .hero h1 { font-size: clamp(3rem, 8vw, 4.2rem); }
+  .about-details { grid-template-columns: 1fr; }
 }
 
 /* ---------- Footer ---------- */
@@ -465,6 +533,9 @@ h2 { line-height: 1.2; }
   .featured-section { margin-top: 72px; }
   .section-heading-row { align-items: flex-start; gap: 14px; flex-direction: column; }
   .section-heading-row > .text-link { margin: 0; }
+  .about-banner { grid-template-columns: 1fr; gap: 20px; }
+  .about-mark { width: 58px; height: 58px; border-radius: 18px; font-size: 2.2rem; }
+  .about-steps { margin-bottom: 42px; }
   #home-featured .recipe-photo { height: 170px; }
   #grocery-form { align-items: stretch; flex-direction: column; gap: 0; }
   #grocery-form .button { align-self: flex-start; }
