@@ -270,3 +270,37 @@ const LISTINGS = [
   { id: 29, name: "Roasted Sweet Potato and Black Bean Tacos", category: "Plant-based", description: "Fill tortillas with roasted sweet potato, black beans, and avocado for a hearty taco.", ingredients: ["sweet potato", "black beans", "tortillas", "avocado", "lime"], directions: ["Heat the oven to 425°F (220°C). Peel and cube the sweet potato, then roast on a lined tray until tender, about 25–30 minutes.", "Warm the black beans in a small saucepan and heat the tortillas in a dry pan.", "Mash the avocado with lime juice. Fill the tortillas with sweet potato and beans, then top with avocado."], photo: FOOD_PHOTOS.sweetPotatoTacos },
   { id: 30, name: "Apple Cinnamon Pancakes", category: "Breakfast", description: "Fluffy pancakes with apple and cinnamon make a cozy weekend breakfast.", ingredients: ["apples", "flour", "eggs", "milk", "cinnamon"], directions: ["Grate or finely dice the apple.", "Whisk the flour and cinnamon together in a bowl. In another bowl, whisk the eggs and milk, then stir into the dry ingredients until just combined.", "Fold in the apple. Cook small scoops of batter in a warm nonstick pan, flipping when bubbles appear and the edges look set.", "Cook the other side until golden and the center is cooked through."], photo: FOOD_PHOTOS.applePancakes }
 ];
+
+// Amounts are approximate for two servings; each array follows its recipe's ingredient order.
+const RECIPE_PORTIONS = {
+  1: { servings: 2, amounts: ["200 g (7 oz)", "1 cup", "2 cloves", "1 tbsp", "2 tbsp, grated", "2 tbsp, chopped"] },
+  2: { servings: 2, amounts: ["250 g (9 oz)", "2 cups", "1/2 cup, uncooked", "1 tbsp", "2 cloves"] },
+  3: { servings: 2, amounts: ["2 cups", "1 1/2 cups", "2", "1 tbsp"] },
+  4: { servings: 2, amounts: ["1 (15 oz) can, drained", "4 small", "1/2 cup", "1/2 cup, shredded", "1"] },
+  5: { servings: 2, amounts: ["1 (15 oz) can, drained", "1/2 cup, uncooked", "1/2", "1 medium", "1/4 cup, crumbled", "1"] },
+  6: { servings: 2, amounts: ["4 links", "2 medium", "1 small head", "1 tbsp", "2 cloves"] },
+  7: { servings: 2, amounts: ["200 g (7 oz)", "2 cups, sliced", "1/2 cup", "2 cloves", "1/4 cup, grated"] },
+  8: { servings: 2, amounts: ["4", "1 packed cup", "1/4 cup, crumbled", "1 tbsp", "1 tsp"] },
+  9: { servings: 2, amounts: ["2 medium", "2 tbsp", "1/4 tsp", "A few grinds"] },
+  10: { servings: 2, amounts: ["2 fillets (about 140 g / 5 oz each)", "1", "2 cloves", "1/2 cup, uncooked", "1 tbsp", "2 cups"] },
+  11: { servings: 2, amounts: ["4 small", "1 cup, shredded", "1", "1/2 medium", "1/2 cup"] },
+  12: { servings: 2, amounts: ["1 (15 oz) can, drained", "1 (13.5 oz) can", "1 tbsp", "1 (14 oz) can", "1/2 cup, uncooked"] },
+  13: { servings: 2, amounts: ["250 g (9 oz)", "2 large", "2 cups, shredded", "1/4 cup, grated", "2 tbsp"] },
+  14: { servings: 2, amounts: ["3/4 cup, rinsed", "1 (14 oz) can", "4 cups", "1 medium", "2 medium"] },
+  15: { servings: 2, amounts: ["1 (12-inch) crust", "1/4 cup", "1 cup, shredded", "1 medium", "1 packed cup"] },
+  16: { servings: 2, amounts: ["2 cups", "200 g (7 oz)", "1 1/2 cups", "2", "1 tbsp"] },
+  17: { servings: 2, amounts: ["1 (5 oz) can, drained", "4 slices", "2 slices", "2 tbsp", "1 stalk"] },
+  18: { servings: 2, amounts: ["250 g (9 oz)", "2", "1/2", "1 medium", "1/2 cup"] },
+  19: { servings: 2, amounts: ["250 g (9 oz)", "200 g (7 oz)", "2 cups florets", "2 tbsp", "2 cloves"] },
+  20: { servings: 2, amounts: ["2 slices", "1", "1 tsp", "1/2", "1 tsp"] },
+  21: { servings: 2, amounts: ["3 links", "2 medium", "1 1/2 cups", "1 tbsp", "2 cloves"] },
+  22: { servings: 2, amounts: ["1 cup", "1 cup", "1/2 cup, diced", "1 medium", "2 tbsp", "1 tbsp"] },
+  23: { servings: 2, amounts: ["4", "1 (14 oz) can", "1 medium", "1 medium", "2 slices"] },
+  24: { servings: 2, amounts: ["250 g (9 oz)", "1/2 cup, uncooked", "1 cup florets", "1 tbsp", "2 medium"] },
+  25: { servings: 2, amounts: ["1 (12-inch) crust", "1/2 cup", "1 cup, shredded", "1/4 cup leaves", "1 tbsp"] },
+  26: { servings: 2, amounts: ["4 slices", "200 g (7 oz)", "1", "4 leaves", "1 medium"] },
+  27: { servings: 2, amounts: ["1 small (about 700 g / 1 1/2 lb)", "1 medium", "3 cups", "1/4 cup", "2 cloves"] },
+  28: { servings: 2, amounts: ["250 g (9 oz), peeled", "200 g (7 oz)", "3 tbsp", "3 cloves", "1"] },
+  29: { servings: 2, amounts: ["1 large", "1 (15 oz) can, drained", "4 small", "1", "1"] },
+  30: { servings: 2, amounts: ["1 medium", "1 cup", "2", "3/4 cup", "1 tsp"] }
+};

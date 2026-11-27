@@ -104,11 +104,22 @@
   const groceryList = document.getElementById("grocery-list");
   const groceryEmpty = document.getElementById("grocery-empty");
   const groceryMessage = document.getElementById("grocery-message");
+  const orderDeliveryButton = document.getElementById("order-delivery-button");
+  const deliveryDialog = document.getElementById("delivery-dialog");
+  const deliveryItems = document.getElementById("delivery-items");
+  const deliveryItemCount = document.getElementById("delivery-item-count");
+  const deliveryForm = document.getElementById("delivery-form");
+  const deliveryName = document.getElementById("delivery-name");
+  const deliveryCity = document.getElementById("delivery-city");
+  const deliveryConfirmation = document.getElementById("delivery-confirmation");
+  const deliveryConfirmationMessage = document.getElementById("delivery-confirmation-message");
+  const deliveryDoneButton = document.getElementById("delivery-done-button");
   const recipeDialog = document.getElementById("recipe-dialog");
   const recipeDialogTitle = document.getElementById("recipe-dialog-title");
   const recipeDialogImage = document.getElementById("recipe-dialog-image");
   const recipeDialogCredit = document.getElementById("recipe-dialog-credit");
   const recipeDialogDescription = document.getElementById("recipe-dialog-description");
+  const recipeDialogServings = document.getElementById("recipe-dialog-servings");
   const recipeDialogIngredients = document.getElementById("recipe-dialog-ingredients");
   const recipeDialogDirections = document.getElementById("recipe-dialog-directions");
 
@@ -137,9 +148,11 @@
     recipeDialogCredit.href = item.photo.source;
     recipeDialogCredit.textContent = "Photo: " + item.photo.credit + " (" + item.photo.license + ")";
     recipeDialogDescription.textContent = item.description;
-    recipeDialogIngredients.replaceChildren.apply(recipeDialogIngredients, item.ingredients.map(function (ingredient) {
+    const portions = RECIPE_PORTIONS[item.id];
+    recipeDialogServings.textContent = "Amounts for " + portions.servings + " servings";
+    recipeDialogIngredients.replaceChildren.apply(recipeDialogIngredients, item.ingredients.map(function (ingredient, index) {
       const listItem = document.createElement("li");
-      listItem.textContent = ingredient;
+      listItem.textContent = portions.amounts[index] + " " + ingredient;
       return listItem;
     }));
     recipeDialogDirections.replaceChildren.apply(recipeDialogDirections, item.directions.map(function (direction) {
@@ -267,7 +280,35 @@
       groceryList.appendChild(listItem);
     });
     groceryEmpty.hidden = groceryItems.length > 0;
+    orderDeliveryButton.hidden = groceryItems.length === 0;
   }
+
+  function openDeliveryCheckout() {
+    deliveryItems.replaceChildren.apply(deliveryItems, groceryItems.map(function (item) {
+      const listItem = document.createElement("li");
+      listItem.textContent = item;
+      return listItem;
+    }));
+    deliveryItemCount.textContent = "(" + groceryItems.length + ")";
+    deliveryForm.hidden = false;
+    deliveryConfirmation.hidden = true;
+    deliveryDialog.showModal();
+  }
+
+  orderDeliveryButton.addEventListener("click", openDeliveryCheckout);
+
+  deliveryForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    deliveryConfirmationMessage.textContent = "Thanks, " + deliveryName.value.trim() + "! Your demo delivery is set for " +
+      deliveryCity.value.trim() + ". No real groceries were ordered or delivered.";
+    deliveryForm.hidden = true;
+    deliveryConfirmation.hidden = false;
+    deliveryDoneButton.focus();
+  });
+
+  deliveryDoneButton.addEventListener("click", function () {
+    deliveryDialog.close();
+  });
 
   function addGroceryItems(items) {
     let addedCount = 0;

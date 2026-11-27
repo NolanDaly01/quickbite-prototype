@@ -2,9 +2,9 @@
 
 Keep this up to date as you go — a few lines per work session is enough. It's much harder to reconstruct at the end.
 
-**Team name:**
-**Startup name:**
-**Live site link:**
+**Team name:** Nolan Daly
+**Startup name:** QuickBite
+**Live site link:** TBD
 
 ---
 
@@ -12,21 +12,35 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 
 Copy this block for each session.
 
-### Session — [date] — driver: [first name]
+001 Session — [November 27] — driver: [Nolan]
 
-- **Goal for this session:**
+- **Goal for this session:** finish my website!
 - **Key prompts we gave Copilot** (paste the important ones):
   1.my startup idea is: A recipe generator twhere you upload the ingredients currently in your fridge and pantry to suggest meals and generate a shopping list for missing items. Our customers are anyone who cooks but specifically ages 18+, and the problem we solve is not knowing what meal to make. Update `data.js` and the text in `index.html` so the site describes our startup. Don't change the layout yet.
-  2.
+  2. I don't have anywhere to actually put my groceries
+  3. can you make it look pretty too? i want the colour scheme to be orange and i want it to be an easy intuitive experience
+  4. can you add a ton more recipe options and photos
+  5. I want to be able to see the recipe ingredients and directions on how to cook when I click on a recipe
+  6. This website can be for everyone, not just people 18 and older.
+  7. I don't know how much of each ingredient I need when cooking.
+  8. I want it to seem like I have the option to order groceries for delivery to my house from my grocery list.
 - **What worked:**
+making at aestheitc worked
+making it possible to click on the recipe and see the ingredients and directions to cook
+making the home and about page more intuitive
+updated the audience to include cooks of every age
+added approximate ingredient quantities and serving sizes to recipe details
+added a simulated grocery delivery checkout and order confirmation
 - **What broke, and how we fixed it:**
-- **Committed?** yes / no — commit message:
+the photos it added were ugly and unappetizing so I told copilot just that
+there were no amounts for the ingredients
+- **Committed?** yes / no — commit message: done??
 
 ---
 
 ## Things that broke (running list)
 
-| Date | What went wrong | What we tried | What finally fixed it |
+| November 27 | it added a bunch of unappetizing photos of food that half the time wasnt even the food associated with the title| asking copilot to change it | copilot |
 |---|---|---|---|
 | | | | |
 
@@ -36,7 +50,8 @@ Everything we wanted but faked or left out — real logins, a real database, pay
 
 | Feature we faked or skipped | Why a real company would need it | How hard / expensive? |
 |---|---|---|
-| | | |
+| Fridge photo and AI ingredient recognition | It would make adding ingredients easier for customers. | Medium to high: requires image recognition, development, and ongoing model costs. |
+| Demo grocery delivery checkout | A real service needs retailer integration, live inventory and pricing, secure payments, and delivery logistics. | High: requires partner APIs, secure payment handling, and fulfillment operations. |
 
 ## Reflection (fill in at the end)
 
