@@ -125,8 +125,10 @@
   const recipeDialogImage = document.getElementById("recipe-dialog-image");
   const recipeDialogCredit = document.getElementById("recipe-dialog-credit");
   const recipeDialogDescription = document.getElementById("recipe-dialog-description");
+  const recipeDialogTime = document.getElementById("recipe-dialog-time");
   const recipeDialogAppliances = document.getElementById("recipe-dialog-appliances");
   const recipeDialogMealTypes = document.getElementById("recipe-dialog-meal-types");
+  const recipeDialogNutrition = document.getElementById("recipe-dialog-nutrition");
   const recipeDialogServings = document.getElementById("recipe-dialog-servings");
   const recipeDialogIngredients = document.getElementById("recipe-dialog-ingredients");
   const recipeDialogDirections = document.getElementById("recipe-dialog-directions");
@@ -156,8 +158,10 @@
     recipeDialogCredit.href = item.photo.source;
     recipeDialogCredit.textContent = "Photo: " + item.photo.credit + " (" + item.photo.license + ")";
     recipeDialogDescription.textContent = item.description;
+    recipeDialogTime.textContent = formatRecipeTime(item);
     renderApplianceTags(recipeDialogAppliances, item);
     renderMealTypeTags(recipeDialogMealTypes, item);
+    renderRecipeNutrition(recipeDialogNutrition, item);
     const portions = RECIPE_PORTIONS[item.id];
     recipeDialogServings.textContent = "Amounts for " + portions.servings + " servings";
     recipeDialogIngredients.replaceChildren.apply(recipeDialogIngredients, item.ingredients.map(function (ingredient, index) {
@@ -198,6 +202,38 @@
     }));
   }
 
+  function renderRecipeNutrition(container, item) {
+    const nutrition = RECIPE_NUTRITION[item.id];
+    container.replaceChildren.apply(container, [
+      { label: "Calories", value: nutrition.calories + " kcal" },
+      { label: "Protein", value: nutrition.protein + " g" },
+      { label: "Carbs", value: nutrition.carbs + " g" },
+      { label: "Fat", value: nutrition.fat + " g" },
+      { label: "Fiber", value: nutrition.fiber + " g" }
+    ].map(function (metric) {
+      const itemElement = document.createElement("li");
+      const label = document.createElement("span");
+      label.textContent = metric.label;
+      const value = document.createElement("strong");
+      value.textContent = metric.value;
+      itemElement.append(label, value);
+      return itemElement;
+    }));
+  }
+
+  function formatRecipeTime(item) {
+    const timing = RECIPE_TIMES[item.id];
+    const parts = ["Prep about " + timing.prep + " min"];
+    if (timing.cook > 0) {
+      parts.push("cook about " + timing.cook + " min");
+    } else if (timing.chill) {
+      parts.push("chill at least " + timing.chill / 60 + " hr");
+    } else {
+      parts.push("no cooking");
+    }
+    return parts.join(" · ");
+  }
+
   function makeRecipeDetailButton(item) {
     const button = document.createElement("button");
     button.type = "button";
@@ -231,6 +267,13 @@
     const mealTypeTags = document.createElement("div");
     mealTypeTags.className = "recipe-appliance-tags";
     renderMealTypeTags(mealTypeTags, item);
+    const nutrition = RECIPE_NUTRITION[item.id];
+    const nutritionSummary = document.createElement("p");
+    nutritionSummary.className = "recipe-nutrition-summary";
+    nutritionSummary.textContent = "About " + nutrition.calories + " kcal · " + nutrition.protein + " g protein per serving";
+    const timeSummary = document.createElement("p");
+    timeSummary.className = "recipe-time-summary";
+    timeSummary.textContent = formatRecipeTime(item);
 
     const isSaved = savedIds.indexOf(item.id) !== -1;
     const button = document.createElement("button");
@@ -246,7 +289,7 @@
     actions.className = "recipe-card-actions";
     actions.append(makeRecipeDetailButton(item), button);
 
-    card.append(tag, title, text, applianceTags, mealTypeTags, actions);
+    card.append(tag, title, text, timeSummary, nutritionSummary, applianceTags, mealTypeTags, actions);
     return card;
   }
 
@@ -567,7 +610,14 @@
     const mealTypeTags = document.createElement("div");
     mealTypeTags.className = "recipe-appliance-tags";
     renderMealTypeTags(mealTypeTags, item);
-    card.append(title, haveText, applianceTags, mealTypeTags, shoppingTitle, shoppingList, actions);
+    const nutrition = RECIPE_NUTRITION[item.id];
+    const nutritionSummary = document.createElement("p");
+    nutritionSummary.className = "recipe-nutrition-summary";
+    nutritionSummary.textContent = "About " + nutrition.calories + " kcal · " + nutrition.protein + " g protein per serving";
+    const timeSummary = document.createElement("p");
+    timeSummary.className = "recipe-time-summary";
+    timeSummary.textContent = formatRecipeTime(item);
+    card.append(title, haveText, timeSummary, nutritionSummary, applianceTags, mealTypeTags, shoppingTitle, shoppingList, actions);
     return card;
   }
 
