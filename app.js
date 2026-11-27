@@ -32,6 +32,13 @@
   };
 
   let savedIds = storage.get("savedIds", []);
+  let groceryItems = storage.get("groceryItems", []);
+  if (!Array.isArray(groceryItems)) {
+    groceryItems = [];
+  }
+  groceryItems = groceryItems.filter(function (item) {
+    return typeof item === "string" && item.trim().length > 0;
+  });
 
   // ----------------------------------------------------------
   // 2. Put the startup's name and pitch on the page.
@@ -78,10 +85,38 @@
   const searchBox = document.getElementById("search-box");
   const emptyMessage = document.getElementById("empty-message");
   const savedCount = document.getElementById("saved-count");
+  const ingredientsForm = document.getElementById("ingredients-form");
+  const ingredientsInput = document.getElementById("ingredients-input");
+  const recipeResults = document.getElementById("recipe-results");
+  const groceryForm = document.getElementById("grocery-form");
+  const groceryInput = document.getElementById("grocery-input");
+  const groceryList = document.getElementById("grocery-list");
+  const groceryEmpty = document.getElementById("grocery-empty");
+  const groceryMessage = document.getElementById("grocery-message");
+
+  function addRecipePhoto(card, item) {
+    const image = document.createElement("img");
+    image.className = "recipe-photo";
+    image.src = item.photo.url;
+    image.alt = item.photo.alt;
+    image.loading = "lazy";
+    image.decoding = "async";
+    card.appendChild(image);
+
+    const credit = document.createElement("a");
+    credit.className = "photo-credit";
+    credit.href = item.photo.source;
+    credit.target = "_blank";
+    credit.rel = "noopener noreferrer";
+    credit.textContent = "Photo: " + item.photo.credit + " (" + item.photo.license + ")";
+    card.appendChild(credit);
+  }
 
   function makeCard(item) {
     const card = document.createElement("article");
     card.className = "card";
+
+    addRecipePhoto(card, item);
 
     const tag = document.createElement("span");
     tag.className = "tag";
@@ -131,11 +166,147 @@
       : "You've saved " + savedIds.length + " item(s) on this device.";
   }
 
+  function renderGroceryList() {
+    groceryList.replaceChildren();
+    groceryItems.forEach(function (item, index) {
+      const listItem = document.createElement("li");
+      const name = document.createElement("span");
+      name.textContent = item;
+
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.className = "button secondary";
+      removeButton.textContent = "Remove";
+      removeButton.setAttribute("aria-label", "Remove " + item + " from grocery list");
+      removeButton.addEventListener("click", function () {
+        groceryItems.splice(index, 1);
+        storage.set("groceryItems", groceryItems);
+        renderGroceryList();
+      });
+
+      listItem.append(name, removeButton);
+      groceryList.appendChild(listItem);
+    });
+    groceryEmpty.hidden = groceryItems.length > 0;
+  }
+
+  function addGroceryItems(items) {
+    let addedCount = 0;
+    items.forEach(function (item) {
+      const grocery = item.trim();
+      const alreadyAdded = groceryItems.some(function (existingItem) {
+        return existingItem.toLowerCase() === grocery.toLowerCase();
+      });
+      if (grocery && !alreadyAdded) {
+        groceryItems.push(grocery);
+        addedCount += 1;
+      }
+    });
+    storage.set("groceryItems", groceryItems);
+    renderGroceryList();
+    groceryMessage.textContent = addedCount === 0
+      ? "No new groceries were added."
+      : "Added " + addedCount + (addedCount === 1 ? " item" : " items") + " to your grocery list.";
+  }
+
+  groceryForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    addGroceryItems([groceryInput.value]);
+    groceryInput.value = "";
+    groceryInput.focus();
+  });
+
+  function makeRecipeSuggestion(item, availableIngredients) {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    addRecipePhoto(card, item);
+
+    const title = document.createElement("h2");
+    title.textContent = item.name;
+
+    const matched = item.ingredients.filter(function (ingredient) {
+      return availableIngredients.has(ingredient);
+    });
+    const missing = item.ingredients.filter(function (ingredient) {
+      return !availableIngredients.has(ingredient);
+    });
+    const haveText = document.createElement("p");
+    haveText.textContent = "You have: " + matched.join(", ");
+
+    const shoppingTitle = document.createElement("h3");
+    shoppingTitle.textContent = "Shopping list";
+
+    const shoppingList = document.createElement("ul");
+    if (missing.length === 0) {
+      const itemElement = document.createElement("li");
+      itemElement.textContent = "You have everything for this recipe.";
+      shoppingList.appendChild(itemElement);
+    } else {
+      missing.forEach(function (ingredient) {
+        const itemElement = document.createElement("li");
+        itemElement.textContent = ingredient;
+        shoppingList.appendChild(itemElement);
+      });
+    }
+
+    card.append(title, haveText, shoppingTitle, shoppingList);
+    if (missing.length > 0) {
+      const addButton = document.createElement("button");
+      addButton.type = "button";
+      addButton.className = "button secondary";
+      addButton.textContent = "Add missing to grocery list";
+      addButton.addEventListener("click", function () {
+        addGroceryItems(missing);
+      });
+      card.appendChild(addButton);
+    }
+    return card;
+  }
+
+  ingredientsForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    const availableIngredients = new Set(
+      ingredientsInput.value
+        .split(",")
+        .map(function (ingredient) { return ingredient.trim().toLowerCase(); })
+        .filter(Boolean)
+    );
+    const matches = LISTINGS
+      .map(function (item) {
+        const matchCount = item.ingredients.filter(function (ingredient) {
+          return availableIngredients.has(ingredient);
+        }).length;
+        return { item: item, matchCount: matchCount };
+      })
+      .filter(function (result) { return result.matchCount > 0; })
+      .sort(function (a, b) { return b.matchCount - a.matchCount; });
+
+    recipeResults.replaceChildren();
+    if (matches.length === 0) {
+      const message = document.createElement("p");
+      message.className = "empty";
+      message.textContent = "No recipe matches those ingredients yet. Try common items like pasta, rice, beans, or vegetables.";
+      recipeResults.appendChild(message);
+      return;
+    }
+
+    const heading = document.createElement("h2");
+    heading.textContent = "Recipes you can make";
+    const resultsGrid = document.createElement("div");
+    resultsGrid.className = "grid";
+    resultsGrid.append.apply(resultsGrid, matches.map(function (result) {
+      return makeRecipeSuggestion(result.item, availableIngredients);
+    }));
+    recipeResults.append(heading, resultsGrid);
+  });
+
   searchBox.addEventListener("input", renderListings);
 
   // ----------------------------------------------------------
   // 5. Start up.
   // ----------------------------------------------------------
   renderListings();
+  renderGroceryList();
   showView();
 })();

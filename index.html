@@ -40,7 +40,7 @@
       <div class="steps">
         <div class="card">
           <h2>1. Add your ingredients</h2>
-          <p>Enter or upload what you currently have in your fridge and pantry.</p>
+          <p>Enter what you currently have in your fridge and pantry.</p>
         </div>
         <div class="card">
           <h2>2. Get meal ideas</h2>
@@ -58,7 +58,31 @@
          ======================================================= -->
     <section id="explore" data-view hidden>
       <h1>Explore recipes</h1>
-      <p class="muted">Example meals generated from common fridge and pantry ingredients.</p>
+      <p class="muted">Start with what is in your kitchen. We’ll find meal ideas and list what you still need.</p>
+
+      <form id="ingredients-form">
+        <label class="search" for="ingredients-input">
+          <span>What ingredients do you have?</span>
+          <textarea id="ingredients-input" rows="3" placeholder="Pasta, canned tomatoes, garlic..." required></textarea>
+        </label>
+        <p class="form-help">Separate ingredients with commas. Start with a few and add more any time.</p>
+        <button class="button" type="submit">Find my recipes</button>
+      </form>
+      <div id="recipe-results" aria-live="polite"></div>
+
+      <section aria-labelledby="grocery-list-heading">
+        <h2 id="grocery-list-heading">My grocery list</h2>
+        <form id="grocery-form">
+          <label class="search" for="grocery-input">
+            <span>Add a grocery</span>
+            <input id="grocery-input" type="text" placeholder="For example: milk" required>
+          </label>
+          <button class="button" type="submit">Add to list</button>
+        </form>
+        <p id="grocery-message" class="muted" aria-live="polite"></p>
+        <p id="grocery-empty" class="muted">Your grocery list is empty.</p>
+        <ul id="grocery-list"></ul>
+      </section>
 
       <label class="search">
         <span>Search</span>

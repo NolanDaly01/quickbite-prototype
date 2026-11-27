@@ -1,13 +1,13 @@
 // ============================================================
 // data.js — ALL the fake data for your prototype lives here.
 //
-// There is no database. Everything below is made up, and that is
-// on purpose: never put real people's names, emails, phone numbers
-// or addresses in this file.
+// There is no database. Recipe examples are made up; photo credits
+// identify the photographers of the licensed images used below.
+// Never put customer names, emails, phone numbers, or addresses here.
 //
 // To change what appears on the Explore page, edit LISTINGS.
 // Each item is one card. Keep the same fields (id, name, category,
-// description) or ask Copilot to add new ones everywhere they're needed.
+// description, ingredients, photo) consistent across the app.
 // ============================================================
 
 const STARTUP = {
@@ -16,11 +16,241 @@ const STARTUP = {
   pitch: "QuickBite helps adults decide what to cook by turning ingredients from their fridge and pantry into recipe suggestions and a shopping list for anything missing."
 };
 
+const FOOD_PHOTOS = {
+  tomatoPasta: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Pasta_al_pomodoro_2.jpg/960px-Pasta_al_pomodoro_2.jpg",
+    alt: "Pasta with tomato sauce",
+    credit: "10Rosso",
+    license: "CC BY 2.0",
+    source: "https://commons.wikimedia.org/wiki/File:Pasta_al_pomodoro_2.jpg"
+  },
+  chickenStirFry: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Stir_fried_chicken_with_satay_sauce_-_Stir_Fry_by_CK_2025-04-06.jpg/960px-Stir_fried_chicken_with_satay_sauce_-_Stir_Fry_by_CK_2025-04-06.jpg",
+    alt: "Chicken stir-fried with satay sauce",
+    credit: "Andy Li",
+    license: "CC0",
+    source: "https://commons.wikimedia.org/wiki/File:Stir_fried_chicken_with_satay_sauce_-_Stir_Fry_by_CK_2025-04-06.jpg"
+  },
+  chickenRice: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Chicken_fried_rice_-_Stir_Fry_by_CK_2023-12-02.jpg/960px-Chicken_fried_rice_-_Stir_Fry_by_CK_2023-12-02.jpg",
+    alt: "Chicken fried rice",
+    credit: "Andy Li",
+    license: "CC0",
+    source: "https://commons.wikimedia.org/wiki/File:Chicken_fried_rice_-_Stir_Fry_by_CK_2023-12-02.jpg"
+  },
+  vegetableFriedRice: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Malapascua%2C_Vegetable_fried_rice%2C_Philippines.jpg/960px-Malapascua%2C_Vegetable_fried_rice%2C_Philippines.jpg",
+    alt: "Vegetable fried rice",
+    credit: "Vyacheslav Argenberg",
+    license: "CC BY 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Malapascua,_Vegetable_fried_rice,_Philippines.jpg"
+  },
+  blackBeanTacos: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Vegetables_and_Black_Bean_Tacos_%287212559656%29.jpg/960px-Vegetables_and_Black_Bean_Tacos_%287212559656%29.jpg",
+    alt: "Vegetable and black bean tacos",
+    credit: "Jennifer from Vancouver, Canada",
+    license: "CC BY 2.0",
+    source: "https://commons.wikimedia.org/wiki/File:Vegetables_and_Black_Bean_Tacos_(7212559656).jpg"
+  },
+  chickpeaSalad: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Plant-fruit-bowl-dish-food-salad-1200225-pxhere.jpg/960px-Plant-fruit-bowl-dish-food-salad-1200225-pxhere.jpg",
+    alt: "Chickpea salad bowl",
+    credit: "PxHere contributor",
+    license: "CC0",
+    source: "https://commons.wikimedia.org/wiki/File:Plant-fruit-bowl-dish-food-salad-1200225-pxhere.jpg"
+  },
+  sausageVegetables: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Sausage%2C_fried_red_potato%2C_and_frozen_mixed_vegetables_%285010050320%29.jpg/960px-Sausage%2C_fried_red_potato%2C_and_frozen_mixed_vegetables_%285010050320%29.jpg",
+    alt: "Sausage with fried potatoes and mixed vegetables",
+    credit: "Gwen from Ottawa, Canada",
+    license: "CC BY 2.0",
+    source: "https://commons.wikimedia.org/wiki/File:Sausage,_fried_red_potato,_and_frozen_mixed_vegetables_(5010050320).jpg"
+  },
+  mushroomPasta: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/e/e4/Creamy_Mushroom_Pasta.jpg",
+    alt: "Creamy mushroom pasta",
+    credit: "Sharon Chen",
+    license: "CC BY 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:Creamy_Mushroom_Pasta.jpg"
+  },
+  omelette: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/FoodOmelete.jpg/960px-FoodOmelete.jpg",
+    alt: "Omelette",
+    credit: "Renee Comet",
+    license: "Public domain",
+    source: "https://commons.wikimedia.org/wiki/File:FoodOmelete.jpg"
+  },
+  bakedPotato: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/BakedPotatoWithButter.jpg/960px-BakedPotatoWithButter.jpg",
+    alt: "Baked potato with butter",
+    credit: "Renee Comet",
+    license: "Public domain",
+    source: "https://commons.wikimedia.org/wiki/File:BakedPotatoWithButter.jpg"
+  },
+  salmon: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Baked_salmon_2.jpg/960px-Baked_salmon_2.jpg",
+    alt: "Baked salmon",
+    credit: "Tiia Monto",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Baked_salmon_2.jpg"
+  },
+  quesadilla: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Vegetable_quesadilla.jpg/960px-Vegetable_quesadilla.jpg",
+    alt: "Vegetable quesadilla",
+    credit: "StellarD",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Vegetable_quesadilla.jpg"
+  },
+  chickpeaCurry: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Chickpea_Curry.jpg/960px-Chickpea_Curry.jpg",
+    alt: "Chickpea curry",
+    credit: "Gaurav Dhwaj Khadka",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Chickpea_Curry.jpg"
+  },
+  chickenCaesarWrap: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Wegmans_Chicken_Caesar_Wheat_Wrap.jpeg/960px-Wegmans_Chicken_Caesar_Wheat_Wrap.jpeg",
+    alt: "Chicken Caesar wheat wrap",
+    credit: "Dough4872",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Wegmans_Chicken_Caesar_Wheat_Wrap.jpeg"
+  },
+  lentilSoup: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Lentil_Soup_-_Schnitzel_%26_Co._2026-05-16.jpg/960px-Lentil_Soup_-_Schnitzel_%26_Co._2026-05-16.jpg",
+    alt: "Red lentil soup with tomato",
+    credit: "Andy Li",
+    license: "CC0",
+    source: "https://commons.wikimedia.org/wiki/File:Lentil_Soup_-_Schnitzel_%26_Co._2026-05-16.jpg"
+  },
+  pizza: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Margherita_pizza_on_plate.jpg/960px-Margherita_pizza_on_plate.jpg",
+    alt: "Margherita pizza",
+    credit: "Shisma",
+    license: "CC BY 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Margherita_pizza_on_plate.jpg"
+  },
+  vegetablePizza: {
+    url: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=720&q=82",
+    alt: "Vegetable-topped pizza",
+    credit: "Unsplash",
+    license: "Unsplash License",
+    source: "https://unsplash.com"
+  },
+  tunaMelt: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Tuna_Melt_-_Cafe_de_la_mer_2024-04-17.jpg/960px-Tuna_Melt_-_Cafe_de_la_mer_2024-04-17.jpg",
+    alt: "Tuna melt sandwich",
+    credit: "Andy Li",
+    license: "CC0",
+    source: "https://commons.wikimedia.org/wiki/File:Tuna_Melt_-_Cafe_de_la_mer_2024-04-17.jpg"
+  },
+  greekPita: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Daphne%27s_California_Greek_Gyro_Pita_Sandwich_%2820881850688%29.jpg/960px-Daphne%27s_California_Greek_Gyro_Pita_Sandwich_%2820881850688%29.jpg",
+    alt: "Greek gyro pita sandwich",
+    credit: "Willis Lam",
+    license: "CC BY-SA 2.0",
+    source: "https://commons.wikimedia.org/wiki/File:Daphne%27s_California_Greek_Gyro_Pita_Sandwich_(20881850688).jpg"
+  },
+  beefNoodles: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Beef_Pad_See_Eiw_Noodles%2C_Egg%2C_Chinese_Broccoli_%28%2410.95%29.jpg/960px-Beef_Pad_See_Eiw_Noodles%2C_Egg%2C_Chinese_Broccoli_%28%2410.95%29.jpg",
+    alt: "Beef noodles with Chinese broccoli",
+    credit: "Lou Stejskal",
+    license: "CC BY 2.0",
+    source: "https://commons.wikimedia.org/wiki/File:Beef_Pad_See_Eiw_Noodles,_Egg,_Chinese_Broccoli_($10.95).jpg"
+  },
+  avocadoToast: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Avocado_toast_with_sesame_seeds.jpg/960px-Avocado_toast_with_sesame_seeds.jpg",
+    alt: "Avocado toast",
+    credit: "Jami430",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Avocado_toast_with_sesame_seeds.jpg"
+  },
+  oatmeal: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Tropical_Fruit_%26_Nut_Overnight_Oats_Bowl.jpg/960px-Tropical_Fruit_%26_Nut_Overnight_Oats_Bowl.jpg",
+    alt: "Overnight oats with tropical fruit and nuts",
+    credit: "Sannidhishetty",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Tropical_Fruit_%26_Nut_Overnight_Oats_Bowl.jpg"
+  },
+  shakshuka: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Shakshuka_by_Calliopejen1.jpg/960px-Shakshuka_by_Calliopejen1.jpg",
+    alt: "Shakshuka with eggs in tomato sauce",
+    credit: "Calliopejen1",
+    license: "CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg"
+  },
+  tofuBowl: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Salt_%26_Pepper_Tofu_Rice_Bowl_-_Tiger_Bites_Pig_2025-11-20.jpg/960px-Salt_%26_Pepper_Tofu_Rice_Bowl_-_Tiger_Bites_Pig_2025-11-20.jpg",
+    alt: "Salt and pepper tofu rice bowl",
+    credit: "Andy Li",
+    license: "CC0",
+    source: "https://commons.wikimedia.org/wiki/File:Salt_%26_Pepper_Tofu_Rice_Bowl_-_Tiger_Bites_Pig_2025-11-20.jpg"
+  },
+  turkeyAvocadoSandwich: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Liat_Portal_for_Foodie_Disorder_-_Open_turkey_sandwich_with_avocado_salad_and_pickles.jpg/960px-Liat_Portal_for_Foodie_Disorder_-_Open_turkey_sandwich_with_avocado_salad_and_pickles.jpg",
+    alt: "Open turkey sandwich with avocado",
+    credit: "HaJunkiyada",
+    license: "CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Open_turkey_sandwich_with_avocado_salad_and_pickles.jpg"
+  },
+  butternutSoup: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Butternut_squash_soup_-_El_Dorado_Kitchen_-_Nov_2018_-_Sarah_Stierch_01.jpg/960px-Butternut_squash_soup_-_El_Dorado_Kitchen_-_Nov_2018_-_Sarah_Stierch_01.jpg",
+    alt: "Butternut squash soup",
+    credit: "Missvain",
+    license: "CC BY 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Butternut_squash_soup_-_El_Dorado_Kitchen_-_Nov_2018_-_Sarah_Stierch_01.jpg"
+  },
+  shrimpPasta: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Shrimp_Pasta.jpg/960px-Shrimp_Pasta.jpg",
+    alt: "Shrimp pasta with garlic bread",
+    credit: "Punker1999",
+    license: "CC0",
+    source: "https://commons.wikimedia.org/wiki/File:Shrimp_Pasta.jpg"
+  },
+  sweetPotatoTacos: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Roasted_sweet_potato_%2B_black_bean_tacos_%287784822910%29.jpg/960px-Roasted_sweet_potato_%2B_black_bean_tacos_%287784822910%29.jpg",
+    alt: "Roasted sweet potato and black bean tacos",
+    credit: "Karen and Brad Emerson",
+    license: "CC BY 2.0",
+    source: "https://commons.wikimedia.org/wiki/File:Roasted_sweet_potato_%2B_black_bean_tacos_(7784822910).jpg"
+  },
+  applePancakes: {
+    url: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Stewed_apple_%26_ginger_crumb_pancake_-_Green_Kitchen_2024-03-11.jpg/960px-Stewed_apple_%26_ginger_crumb_pancake_-_Green_Kitchen_2024-03-11.jpg",
+    alt: "Apple and ginger pancakes",
+    credit: "Andy Li",
+    license: "CC0",
+    source: "https://commons.wikimedia.org/wiki/File:Stewed_apple_%26_ginger_crumb_pancake_-_Green_Kitchen_2024-03-11.jpg"
+  }
+};
+
 const LISTINGS = [
-  { id: 1, name: "Pantry Tomato Pasta", category: "Vegetarian", description: "A quick pasta made with pantry tomatoes, herbs, and whatever pasta you have on hand." },
-  { id: 2, name: "Chicken Veggie Stir-Fry", category: "High protein", description: "Turns leftover chicken and mixed vegetables into a fast, satisfying stir-fry." },
-  { id: 3, name: "Veggie Fried Rice", category: "Vegetarian", description: "Uses cooked rice and fridge vegetables for an easy meal with optional eggs." },
-  { id: 4, name: "Black Bean Tacos", category: "Budget friendly", description: "Combines beans, salsa, and tortillas with any extra toppings you have available." },
-  { id: 5, name: "Mediterranean Chickpea Bowl", category: "Plant-based", description: "Builds a fresh bowl from chickpeas, grains, vegetables, and a simple dressing." },
-  { id: 6, name: "One-Pan Sausage and Vegetables", category: "Weeknight", description: "Roasts sausage and available vegetables together for a low-effort dinner." }
+  { id: 1, name: "Pantry Tomato Pasta", category: "Vegetarian", description: "A quick pasta made with pantry tomatoes, herbs, and whatever pasta you have on hand.", ingredients: ["pasta", "canned tomatoes", "garlic", "olive oil", "parmesan", "basil"], photo: FOOD_PHOTOS.tomatoPasta },
+  { id: 2, name: "Chicken Veggie Stir-Fry", category: "High protein", description: "Turns leftover chicken and mixed vegetables into a fast, satisfying stir-fry.", ingredients: ["chicken", "mixed vegetables", "rice", "soy sauce", "garlic"], photo: FOOD_PHOTOS.chickenStirFry },
+  { id: 3, name: "Veggie Fried Rice", category: "Vegetarian", description: "Uses cooked rice and fridge vegetables for an easy meal with optional eggs.", ingredients: ["cooked rice", "mixed vegetables", "eggs", "soy sauce"], photo: FOOD_PHOTOS.vegetableFriedRice },
+  { id: 4, name: "Black Bean Tacos", category: "Budget friendly", description: "Combines beans, salsa, and tortillas with any extra toppings you have available.", ingredients: ["black beans", "tortillas", "salsa", "cheese", "avocado"], photo: FOOD_PHOTOS.blackBeanTacos },
+  { id: 5, name: "Mediterranean Chickpea Bowl", category: "Plant-based", description: "Builds a fresh bowl from chickpeas, grains, vegetables, and a simple dressing.", ingredients: ["chickpeas", "quinoa", "cucumber", "tomato", "feta", "lemon"], photo: FOOD_PHOTOS.chickpeaSalad },
+  { id: 6, name: "One-Pan Sausage and Vegetables", category: "Weeknight", description: "Roasts sausage and available vegetables together for a low-effort dinner.", ingredients: ["sausage", "potatoes", "broccoli", "olive oil", "garlic"], photo: FOOD_PHOTOS.sausageVegetables },
+  { id: 7, name: "Creamy Mushroom Pasta", category: "Comfort food", description: "A cozy, creamy pasta that makes good use of mushrooms and a splash of cream.", ingredients: ["pasta", "mushrooms", "cream", "garlic", "parmesan"], photo: FOOD_PHOTOS.mushroomPasta },
+  { id: 8, name: "Spinach and Feta Omelette", category: "Quick and easy", description: "A fluffy omelette filled with greens and salty feta for breakfast or dinner.", ingredients: ["eggs", "spinach", "feta", "milk", "butter"], photo: FOOD_PHOTOS.omelette },
+  { id: 9, name: "Buttery Baked Potatoes", category: "Budget friendly", description: "Bake potatoes until fluffy inside, then serve with butter and simple seasonings.", ingredients: ["potatoes", "butter", "salt", "pepper"], photo: FOOD_PHOTOS.bakedPotato },
+  { id: 10, name: "Lemon Garlic Salmon", category: "High protein", description: "A bright, simple salmon dinner with lemon, garlic, and an easy side of rice.", ingredients: ["salmon", "lemon", "garlic", "rice", "olive oil"], photo: FOOD_PHOTOS.salmon },
+  { id: 11, name: "Roasted Veggie Quesadillas", category: "Vegetarian", description: "Crisp tortillas filled with melty cheese and whatever vegetables you have.", ingredients: ["tortillas", "cheese", "bell pepper", "onion", "corn"], photo: FOOD_PHOTOS.quesadilla },
+  { id: 12, name: "Coconut Chickpea Curry", category: "Plant-based", description: "A warming pantry curry with chickpeas, coconut milk, and fragrant spices.", ingredients: ["chickpeas", "coconut milk", "curry powder", "canned tomatoes", "rice"], photo: FOOD_PHOTOS.chickpeaCurry },
+  { id: 13, name: "Chicken Caesar Wrap", category: "Lunch", description: "Wrap chicken, crisp lettuce, and parmesan in a quick Caesar-style lunch.", ingredients: ["chicken", "tortillas", "lettuce", "parmesan", "caesar dressing"], photo: FOOD_PHOTOS.chickenCaesarWrap },
+  { id: 14, name: "Tomato and Lentil Soup", category: "Plant-based", description: "A filling soup made from lentils, tomatoes, broth, and pantry spices.", ingredients: ["lentils", "canned tomatoes", "vegetable broth", "onion", "carrots"], photo: FOOD_PHOTOS.lentilSoup },
+  { id: 15, name: "Pesto Vegetable Pizza", category: "Quick and easy", description: "A speedy pizza topped with pesto, mozzarella, and fresh vegetables.", ingredients: ["pizza dough", "pesto", "mozzarella", "tomato", "spinach"], photo: FOOD_PHOTOS.vegetablePizza },
+  { id: 16, name: "Chicken and Vegetable Fried Rice", category: "High protein", description: "Stir-fry chicken, rice, eggs, and vegetables for a fast all-in-one meal.", ingredients: ["cooked rice", "chicken", "mixed vegetables", "eggs", "soy sauce"], photo: FOOD_PHOTOS.chickenRice },
+  { id: 17, name: "Tuna Melt Toast", category: "Lunch", description: "Turn canned tuna and bread into a warm, cheesy lunch in minutes.", ingredients: ["tuna", "bread", "cheese", "mayonnaise", "celery"], photo: FOOD_PHOTOS.tunaMelt },
+  { id: 18, name: "Greek Chicken Pita", category: "High protein", description: "Stuff pita with chicken, crunchy vegetables, and a tangy yogurt sauce.", ingredients: ["chicken", "pita", "cucumber", "tomato", "yogurt"], photo: FOOD_PHOTOS.greekPita },
+  { id: 19, name: "Beef and Broccoli Noodles", category: "High protein", description: "A savory noodle stir-fry with tender beef and crisp broccoli.", ingredients: ["beef", "noodles", "broccoli", "soy sauce", "garlic"], photo: FOOD_PHOTOS.beefNoodles },
+  { id: 20, name: "Avocado Toast with Sesame", category: "Quick and easy", description: "Spread ripe avocado on toast and finish with sesame seeds and seasoning.", ingredients: ["bread", "avocado", "sesame seeds", "lemon", "olive oil"], photo: FOOD_PHOTOS.avocadoToast },
+  { id: 21, name: "Sausage and Potato Skillet", category: "One pan", description: "A quick skillet of browned sausage, potatoes, and mixed vegetables.", ingredients: ["sausage", "potatoes", "mixed vegetables", "olive oil", "garlic"], photo: FOOD_PHOTOS.sausageVegetables },
+  { id: 22, name: "Tropical Fruit Overnight Oats", category: "Breakfast", description: "Make a filling breakfast with oats, milk, tropical fruit, and crunchy nuts.", ingredients: ["oats", "milk", "mango", "banana", "nuts", "honey"], photo: FOOD_PHOTOS.oatmeal },
+  { id: 23, name: "Quick Shakshuka", category: "Vegetarian", description: "Simmer eggs in a spiced tomato and pepper sauce and serve with bread.", ingredients: ["eggs", "canned tomatoes", "bell pepper", "onion", "bread"], photo: FOOD_PHOTOS.shakshuka },
+  { id: 24, name: "Crispy Tofu Rice Bowl", category: "Plant-based", description: "Pair golden tofu and vegetables with rice and a quick soy dressing.", ingredients: ["tofu", "rice", "broccoli", "soy sauce", "carrots"], photo: FOOD_PHOTOS.tofuBowl },
+  { id: 25, name: "Easy Margherita Pizza", category: "Vegetarian", description: "A classic quick pizza with tomato, mozzarella, and fresh basil.", ingredients: ["pizza dough", "tomato sauce", "mozzarella", "basil", "olive oil"], photo: FOOD_PHOTOS.pizza },
+  { id: 26, name: "Turkey and Avocado Sandwich", category: "Lunch", description: "Stack turkey, avocado, and crunchy greens into a satisfying sandwich.", ingredients: ["bread", "turkey", "avocado", "lettuce", "tomato"], photo: FOOD_PHOTOS.turkeyAvocadoSandwich },
+  { id: 27, name: "Butternut Squash Soup", category: "Vegetarian", description: "A smooth, comforting soup made with squash, onion, broth, and a little cream.", ingredients: ["butternut squash", "onion", "vegetable broth", "cream", "garlic"], photo: FOOD_PHOTOS.butternutSoup },
+  { id: 28, name: "Garlic Butter Shrimp Pasta", category: "High protein", description: "Quick-cooking shrimp and garlic butter turn pasta into a special-feeling meal.", ingredients: ["shrimp", "pasta", "butter", "garlic", "lemon"], photo: FOOD_PHOTOS.shrimpPasta },
+  { id: 29, name: "Roasted Sweet Potato and Black Bean Tacos", category: "Plant-based", description: "Fill tortillas with roasted sweet potato, black beans, and avocado for a hearty taco.", ingredients: ["sweet potato", "black beans", "tortillas", "avocado", "lime"], photo: FOOD_PHOTOS.sweetPotatoTacos },
+  { id: 30, name: "Apple Cinnamon Pancakes", category: "Breakfast", description: "Fluffy pancakes with apple and cinnamon make a cozy weekend breakfast.", ingredients: ["apples", "flour", "eggs", "milk", "cinnamon"], photo: FOOD_PHOTOS.applePancakes }
 ];
