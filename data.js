@@ -33,6 +33,9 @@ const FOOD_PHOTOS = {
   brightChickpeaBowl: unsplashPhoto("photo-1512621776951-a57141f2eefd", "Colorful vegetable and chickpea bowl"),
   brightSalmonBowl: unsplashPhoto("photo-1546069901-ba9599a7e63c", "Grain bowl with vegetables and grilled salmon"),
   brightPizza: unsplashPhoto("photo-1565299624946-b28f40a0ae38", "Golden vegetable-topped pizza"),
+  chickenTacos: unsplashPhoto("photo-1552332386-f8dd00dc2f85", "Tacos with fresh toppings"),
+  ramen: unsplashPhoto("photo-1569718212165-3a8278d5f624", "A bowl of ramen noodles with toppings"),
+  greekSalad: unsplashPhoto("photo-1547592180-85f173990554", "Fresh Greek-style salad with vegetables"),
   tomatoPasta: {
     url: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Pasta_al_pomodoro_2.jpg/960px-Pasta_al_pomodoro_2.jpg",
     alt: "Pasta with tomato sauce",
@@ -268,7 +271,17 @@ const LISTINGS = [
   { id: 27, name: "Butternut Squash Soup", category: "Vegetarian", description: "A smooth, comforting soup made with squash, onion, broth, and a little cream.", ingredients: ["butternut squash", "onion", "vegetable broth", "cream", "garlic"], directions: ["Peel and cube the squash, then dice the onion.", "Cook the onion and garlic in a large pot until fragrant. Add the squash and vegetable broth.", "Simmer until the squash is very tender, then blend carefully until smooth.", "Stir in the cream and warm through before serving."], photo: FOOD_PHOTOS.butternutSoup },
   { id: 28, name: "Garlic Butter Shrimp Pasta", category: "High protein", description: "Quick-cooking shrimp and garlic butter turn pasta into a special-feeling meal.", ingredients: ["shrimp", "pasta", "butter", "garlic", "lemon"], directions: ["Boil the pasta until tender, then drain.", "Melt butter in a pan and cook the garlic briefly.", "Add the shrimp and cook, turning once, until pink and opaque throughout.", "Squeeze lemon over the shrimp, toss with the pasta, and serve."], photo: FOOD_PHOTOS.shrimpPasta },
   { id: 29, name: "Roasted Sweet Potato and Black Bean Tacos", category: "Plant-based", description: "Fill tortillas with roasted sweet potato, black beans, and avocado for a hearty taco.", ingredients: ["sweet potato", "black beans", "tortillas", "avocado", "lime"], directions: ["Heat the oven to 425°F (220°C). Peel and cube the sweet potato, then roast on a lined tray until tender, about 25–30 minutes.", "Warm the black beans in a small saucepan and heat the tortillas in a dry pan.", "Mash the avocado with lime juice. Fill the tortillas with sweet potato and beans, then top with avocado."], photo: FOOD_PHOTOS.sweetPotatoTacos },
-  { id: 30, name: "Apple Cinnamon Pancakes", category: "Breakfast", description: "Fluffy pancakes with apple and cinnamon make a cozy weekend breakfast.", ingredients: ["apples", "flour", "eggs", "milk", "cinnamon"], directions: ["Grate or finely dice the apple.", "Whisk the flour and cinnamon together in a bowl. In another bowl, whisk the eggs and milk, then stir into the dry ingredients until just combined.", "Fold in the apple. Cook small scoops of batter in a warm nonstick pan, flipping when bubbles appear and the edges look set.", "Cook the other side until golden and the center is cooked through."], photo: FOOD_PHOTOS.applePancakes }
+  { id: 30, name: "Apple Cinnamon Pancakes", category: "Breakfast", description: "Fluffy pancakes with apple and cinnamon make a cozy weekend breakfast.", ingredients: ["apples", "flour", "eggs", "milk", "cinnamon"], directions: ["Grate or finely dice the apple.", "Whisk the flour and cinnamon together in a bowl. In another bowl, whisk the eggs and milk, then stir into the dry ingredients until just combined.", "Fold in the apple. Cook small scoops of batter in a warm nonstick pan, flipping when bubbles appear and the edges look set.", "Cook the other side until golden and the center is cooked through."], photo: FOOD_PHOTOS.applePancakes },
+  { id: 31, name: "Chicken Fajita Tacos", category: "High protein", description: "Seasoned chicken, sweet peppers, and warm tortillas make an easy taco-night favorite.", ingredients: ["chicken", "bell pepper", "onion", "tortillas", "lime"], directions: ["Slice the chicken, bell pepper, and onion into thin strips.", "Cook the chicken in a hot pan until it reaches 165°F (74°C) at the thickest part. Transfer to a plate.", "Cook the peppers and onion in the same pan until tender. Return the chicken to the pan and squeeze lime over everything.", "Serve in warm tortillas."], photo: FOOD_PHOTOS.chickenTacos },
+  { id: 32, name: "Creamy Spinach Gnocchi", category: "Vegetarian", description: "Pillowy gnocchi and spinach come together in a quick, creamy skillet sauce.", ingredients: ["gnocchi", "spinach", "cream", "parmesan", "garlic"], directions: ["Cook the gnocchi according to the package directions, then drain.", "Warm a little oil in a skillet and cook the garlic briefly. Add the cream and bring to a gentle simmer.", "Stir in the spinach until wilted, then add the gnocchi and parmesan.", "Toss until coated and serve warm."], photo: FOOD_PHOTOS.mushroomPasta },
+  { id: 33, name: "Quick Veggie Ramen", category: "Quick and easy", description: "A comforting bowl of noodles with vegetables, egg, and a savory broth.", ingredients: ["ramen noodles", "vegetable broth", "eggs", "spinach", "green onion", "soy sauce"], directions: ["Bring the vegetable broth to a simmer and season with soy sauce.", "Cook the ramen noodles in the broth according to the package directions, adding spinach for the last minute.", "Soft-boil or fry the eggs until cooked to your liking.", "Divide noodles and broth between bowls. Top with eggs and sliced green onion."], photo: FOOD_PHOTOS.ramen },
+  { id: 34, name: "Honey Mustard Salmon Tray Bake", category: "High protein", description: "Salmon and broccoli roast together with a simple sweet-tangy glaze.", ingredients: ["salmon", "broccoli", "honey", "mustard", "olive oil", "lemon"], directions: ["Heat the oven to 400°F (200°C) and line a baking tray. Cut the broccoli into florets.", "Mix honey, mustard, lemon juice, and a little olive oil. Brush over the salmon.", "Arrange salmon and broccoli on the tray and roast until the salmon reaches 145°F (63°C) and flakes easily, and the broccoli is tender.", "Serve with extra lemon if desired."], photo: FOOD_PHOTOS.salmon },
+  { id: 35, name: "Greek Cucumber and Feta Salad", category: "Vegetarian", description: "A crisp, bright salad of cucumber, tomato, olives, and feta with lemon dressing.", ingredients: ["cucumber", "tomato", "feta", "olives", "lemon", "olive oil"], directions: ["Chop the cucumber and tomato into bite-sized pieces.", "Add the vegetables and olives to a serving bowl.", "Whisk lemon juice with olive oil, pour over the salad, and toss gently.", "Crumble feta over the top and serve."], photo: FOOD_PHOTOS.greekSalad },
+  { id: 36, name: "Weeknight Turkey Chili", category: "High protein", description: "A hearty one-pot chili with turkey, beans, and tomatoes.", ingredients: ["ground turkey", "black beans", "canned tomatoes", "onion", "chili powder"], directions: ["Dice the onion. In a large pot, cook the ground turkey until browned and fully cooked.", "Add the onion and cook until softened. Stir in chili powder.", "Add drained black beans and canned tomatoes. Simmer for 20 minutes, stirring occasionally.", "Taste, adjust the seasoning, and serve warm."], photo: FOOD_PHOTOS.lentilSoup },
+  { id: 37, name: "Crispy Zucchini Fritters", category: "Vegetarian", description: "Golden pan-fried zucchini fritters make a tasty snack or light meal.", ingredients: ["zucchini", "eggs", "flour", "parmesan", "yogurt"], directions: ["Grate the zucchini, toss with a pinch of salt, and let it sit for 10 minutes. Squeeze out as much liquid as possible.", "Mix the zucchini with egg, flour, and parmesan until combined.", "Heat a thin layer of oil in a skillet. Drop in small spoonfuls of mixture and flatten gently.", "Cook until golden on both sides and cooked through. Serve with yogurt for dipping."], photo: FOOD_PHOTOS.quesadilla },
+  { id: 38, name: "Peanut Butter Banana Overnight Oats", category: "Breakfast", description: "Make-ahead oats with banana and peanut butter for an easy breakfast.", ingredients: ["oats", "milk", "banana", "peanut butter", "honey"], directions: ["Stir oats, milk, peanut butter, and honey together in a jar or bowl.", "Cover and refrigerate overnight, or for at least 4 hours.", "Slice the banana and add it on top just before serving."], photo: FOOD_PHOTOS.oatmeal },
+  { id: 39, name: "Garlic Shrimp Tacos", category: "High protein", description: "Quick-seared shrimp, crunchy slaw, and lime make a fresh taco dinner.", ingredients: ["shrimp", "tortillas", "cabbage", "garlic", "lime", "yogurt"], directions: ["Thinly slice the cabbage and stir the yogurt with a squeeze of lime to make a quick sauce.", "Cook garlic in a lightly oiled pan for 30 seconds. Add shrimp and cook until pink and opaque throughout.", "Warm the tortillas in a dry pan.", "Fill tortillas with shrimp and cabbage, then drizzle with lime-yogurt sauce."], photo: FOOD_PHOTOS.chickenTacos },
+  { id: 40, name: "Roasted Veggie Couscous", category: "Plant-based", description: "A colorful bowl of roasted vegetables and fluffy couscous with lemon.", ingredients: ["couscous", "chickpeas", "zucchini", "bell pepper", "lemon", "olive oil"], directions: ["Heat the oven to 425°F (220°C). Chop the zucchini and bell pepper, then toss with olive oil on a baking tray.", "Roast until tender and lightly browned, about 20 minutes. Add the drained chickpeas for the final 5 minutes to warm through.", "Prepare couscous according to the package directions.", "Serve the vegetables and chickpeas over couscous with lemon juice."], photo: FOOD_PHOTOS.brightChickpeaBowl }
 ];
 
 // Amounts are approximate for two servings; each array follows its recipe's ingredient order.
@@ -302,5 +315,39 @@ const RECIPE_PORTIONS = {
   27: { servings: 2, amounts: ["1 small (about 700 g / 1 1/2 lb)", "1 medium", "3 cups", "1/4 cup", "2 cloves"] },
   28: { servings: 2, amounts: ["250 g (9 oz), peeled", "200 g (7 oz)", "3 tbsp", "3 cloves", "1"] },
   29: { servings: 2, amounts: ["1 large", "1 (15 oz) can, drained", "4 small", "1", "1"] },
-  30: { servings: 2, amounts: ["1 medium", "1 cup", "2", "3/4 cup", "1 tsp"] }
+  30: { servings: 2, amounts: ["1 medium", "1 cup", "2", "3/4 cup", "1 tsp"] },
+  31: { servings: 2, amounts: ["250 g (9 oz)", "1", "1/2", "4 small", "1"] },
+  32: { servings: 2, amounts: ["500 g (1 lb)", "2 packed cups", "1/2 cup", "1/4 cup, grated", "2 cloves"] },
+  33: { servings: 2, amounts: ["2 packs", "4 cups", "2", "2 packed cups", "2", "1 tbsp"] },
+  34: { servings: 2, amounts: ["2 fillets (about 140 g / 5 oz each)", "1 small head", "1 tbsp", "1 tbsp", "1 tbsp", "1/2"] },
+  35: { servings: 2, amounts: ["1", "2 medium", "1/3 cup, crumbled", "1/4 cup", "1", "1 tbsp"] },
+  36: { servings: 2, amounts: ["250 g (9 oz)", "1 (15 oz) can, drained", "1 (14 oz) can", "1/2 medium", "1 tsp"] },
+  37: { servings: 2, amounts: ["2 medium", "1", "1/3 cup", "1/4 cup, grated", "1/4 cup"] },
+  38: { servings: 2, amounts: ["1 cup", "1 cup", "1", "2 tbsp", "1 tsp"] },
+  39: { servings: 2, amounts: ["250 g (9 oz), peeled", "4 small", "2 cups, shredded", "2 cloves", "1", "1/4 cup"] },
+  40: { servings: 2, amounts: ["1/2 cup, uncooked", "1 (15 oz) can, drained", "1 medium", "1", "1", "1 tbsp"] }
+};
+
+const RECIPE_APPLIANCES = {
+  1: ["Stove"], 2: ["Stove"], 3: ["Stove"], 4: ["Stove"], 5: ["Stove"],
+  6: ["Oven", "Air fryer"], 7: ["Stove"], 8: ["Stove"], 9: ["Oven", "Air fryer"],
+  10: ["Oven", "Stove"], 11: ["Stove"], 12: ["Stove"], 13: ["Stove"],
+  14: ["Stove"], 15: ["Oven"], 16: ["Stove"], 17: ["Stove"], 18: ["Stove"],
+  19: ["Stove"], 20: ["No-cook"], 21: ["Stove"], 22: ["No-cook"], 23: ["Stove"],
+  24: ["Stove"], 25: ["Oven"], 26: ["No-cook"], 27: ["Stove"], 28: ["Stove"],
+  29: ["Oven", "Air fryer"], 30: ["Stove"], 31: ["Stove", "Air fryer"],
+  32: ["Stove"], 33: ["Stove"], 34: ["Oven", "Air fryer"], 35: ["No-cook"],
+  36: ["Stove"], 37: ["Stove", "Air fryer"], 38: ["No-cook"], 39: ["Stove", "Air fryer"],
+  40: ["Oven", "Air fryer"]
+};
+
+const RECIPE_MEAL_TYPES = {
+  "Healthy": [3, 5, 8, 10, 12, 14, 18, 20, 22, 23, 24, 29, 33, 34, 35, 38, 39, 40],
+  "High protein": [2, 6, 10, 13, 16, 18, 19, 24, 28, 31, 34, 36, 39],
+  "Vegetarian": [1, 3, 5, 7, 8, 9, 11, 15, 20, 23, 25, 27, 30, 32, 33, 35, 37, 40],
+  "Plant-based": [5, 12, 14, 20, 29, 35, 40],
+  "Quick & easy": [1, 2, 3, 4, 8, 11, 13, 15, 16, 17, 20, 21, 24, 25, 26, 28, 30, 31, 32, 33, 35, 38, 39],
+  "Breakfast": [8, 22, 30, 38],
+  "Budget-friendly": [4, 9, 14, 17, 20, 23, 26, 29, 30, 38],
+  "Comfort food": [7, 9, 12, 14, 17, 21, 27, 32, 33, 36]
 };

@@ -40,7 +40,7 @@
             <a class="button" href="#explore">Find tonight’s meal <span aria-hidden="true">→</span></a>
             <a class="text-link" href="#explore">Browse all recipes</a>
           </div>
-          <p class="hero-note">For cooks of every age <span aria-hidden="true">·</span> 30 easy meal ideas</p>
+          <p class="hero-note">For cooks of every age <span aria-hidden="true">·</span> 40 easy meal ideas</p>
         </div>
         <div class="hero-visual">
           <img
@@ -132,6 +132,33 @@
         <input type="search" id="search-box" placeholder="Type to filter…">
       </label>
 
+      <fieldset id="appliance-filters" class="recipe-filter-panel">
+        <legend>What cooking appliances do you have?</legend>
+        <p>Choose any you have. Matching recipes and no-cook ideas will be shown.</p>
+        <div class="recipe-filter-options">
+          <label><input type="checkbox" name="appliance-filter" value="Oven" checked> Oven</label>
+          <label><input type="checkbox" name="appliance-filter" value="Stove" checked> Stove</label>
+          <label><input type="checkbox" name="appliance-filter" value="Air fryer" checked> Air fryer</label>
+          <button id="all-appliances-button" class="button secondary" type="button">All appliances</button>
+        </div>
+      </fieldset>
+
+      <fieldset id="meal-type-filters" class="recipe-filter-panel">
+        <legend>What kind of meal are you looking for?</legend>
+        <p>Select one or more types to narrow your recipes. Leave them all off to see everything.</p>
+        <div class="recipe-filter-options">
+          <label><input type="checkbox" name="meal-type-filter" value="Healthy"> Healthy</label>
+          <label><input type="checkbox" name="meal-type-filter" value="High protein"> High protein</label>
+          <label><input type="checkbox" name="meal-type-filter" value="Vegetarian"> Vegetarian</label>
+          <label><input type="checkbox" name="meal-type-filter" value="Plant-based"> Plant-based</label>
+          <label><input type="checkbox" name="meal-type-filter" value="Quick & easy"> Quick &amp; easy</label>
+          <label><input type="checkbox" name="meal-type-filter" value="Breakfast"> Breakfast</label>
+          <label><input type="checkbox" name="meal-type-filter" value="Budget-friendly"> Budget-friendly</label>
+          <label><input type="checkbox" name="meal-type-filter" value="Comfort food"> Comfort food</label>
+          <button id="clear-meal-type-filters" class="button secondary" type="button">Clear meal filters</button>
+        </div>
+      </fieldset>
+
       <p class="muted" id="saved-count"></p>
       <a id="saved-view-link" href="#saved" hidden>View saved recipes</a>
       <div class="grid" id="listing-grid"></div>
@@ -214,6 +241,10 @@
     <img id="recipe-dialog-image" class="recipe-dialog-image" alt="">
     <a id="recipe-dialog-credit" class="photo-credit" target="_blank" rel="noopener noreferrer"></a>
     <p id="recipe-dialog-description" class="recipe-dialog-description"></p>
+    <p class="recipe-appliances-label">Cooking equipment</p>
+    <div id="recipe-dialog-appliances" class="recipe-appliance-tags"></div>
+    <p class="recipe-appliances-label">Meal types</p>
+    <div id="recipe-dialog-meal-types" class="recipe-appliance-tags"></div>
     <div class="recipe-detail-columns">
       <section aria-labelledby="recipe-ingredients-heading">
         <h3 id="recipe-ingredients-heading">Ingredients</h3>

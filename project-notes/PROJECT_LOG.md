@@ -34,7 +34,7 @@ added a simulated grocery delivery checkout and order confirmation
 - **What broke, and how we fixed it:**
 the photos it added were ugly and unappetizing so I told copilot just that
 there were no amounts for the ingredients
-- **Committed?** yes / no — commit message: done??
+- **Committed?** yes — commit message: done??
 
 ---
 
@@ -50,11 +50,14 @@ Everything we wanted but faked or left out — real logins, a real database, pay
 
 | Feature we faked or skipped | Why a real company would need it | How hard / expensive? |
 |---|---|---|
-| Fridge photo and AI ingredient recognition | It would make adding ingredients easier for customers. | Medium to high: requires image recognition, development, and ongoing model costs. |
-| Demo grocery delivery checkout | A real service needs retailer integration, live inventory and pricing, secure payments, and delivery logistics. | High: requires partner APIs, secure payment handling, and fulfillment operations. |
+| being able to take a photo of your fridge and have ingredient recognition | It would make adding ingredients easier for customers. | it would be hard unless we partnered with a large ai firm in which case it would be expensive |
+| grocery delivery from the website | A real company would need a delivery partner like doordash or instacart and serious integration with them | High: requires partner APIs, secure payment handling, and fulfillment operations. |
 
 ## Reflection (fill in at the end)
 
 1. What surprised you most about building software with AI?
+how seamless it is and how they know exactly what to do. also how much stuff it looks like its doing in the background to change something reletivley simple 
 2. Which parts were easy, and which were hard? Why do you think that is?
+making the intial website was so easy but then changing all of the little things gets hard because you realize how much there is to change 
 3. If a competitor had the same AI tool, how long would it take them to copy your site?
+not long because there is nothing there unique to my specific website. This could be completeley different if I had time and a better understanding of how to work with copilot instead of getting it to work for me. For exampke I could upload all of my own recipes that I have tried and use the photos that I take to make the website feel less mass produced. Also I could use more time to understand how I could build in doordash or instacart better to the grocery ordering process

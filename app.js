@@ -93,6 +93,10 @@
   const savedGrid = document.getElementById("saved-grid");
   const savedEmpty = document.getElementById("saved-empty");
   const searchBox = document.getElementById("search-box");
+  const applianceFilters = Array.prototype.slice.call(document.querySelectorAll("[name='appliance-filter']"));
+  const allAppliancesButton = document.getElementById("all-appliances-button");
+  const mealTypeFilters = Array.prototype.slice.call(document.querySelectorAll("[name='meal-type-filter']"));
+  const clearMealTypeFiltersButton = document.getElementById("clear-meal-type-filters");
   const emptyMessage = document.getElementById("empty-message");
   const savedCount = document.getElementById("saved-count");
   const savedViewLink = document.getElementById("saved-view-link");
@@ -121,6 +125,8 @@
   const recipeDialogImage = document.getElementById("recipe-dialog-image");
   const recipeDialogCredit = document.getElementById("recipe-dialog-credit");
   const recipeDialogDescription = document.getElementById("recipe-dialog-description");
+  const recipeDialogAppliances = document.getElementById("recipe-dialog-appliances");
+  const recipeDialogMealTypes = document.getElementById("recipe-dialog-meal-types");
   const recipeDialogServings = document.getElementById("recipe-dialog-servings");
   const recipeDialogIngredients = document.getElementById("recipe-dialog-ingredients");
   const recipeDialogDirections = document.getElementById("recipe-dialog-directions");
@@ -150,6 +156,8 @@
     recipeDialogCredit.href = item.photo.source;
     recipeDialogCredit.textContent = "Photo: " + item.photo.credit + " (" + item.photo.license + ")";
     recipeDialogDescription.textContent = item.description;
+    renderApplianceTags(recipeDialogAppliances, item);
+    renderMealTypeTags(recipeDialogMealTypes, item);
     const portions = RECIPE_PORTIONS[item.id];
     recipeDialogServings.textContent = "Amounts for " + portions.servings + " servings";
     recipeDialogIngredients.replaceChildren.apply(recipeDialogIngredients, item.ingredients.map(function (ingredient, index) {
@@ -163,6 +171,31 @@
       return listItem;
     }));
     recipeDialog.showModal();
+  }
+
+  function renderApplianceTags(container, item) {
+    const appliances = RECIPE_APPLIANCES[item.id] || [];
+    container.replaceChildren.apply(container, appliances.map(function (appliance) {
+      const badge = document.createElement("span");
+      badge.className = "appliance-tag";
+      badge.textContent = appliance;
+      return badge;
+    }));
+  }
+
+  function getRecipeMealTypes(item) {
+    return Object.keys(RECIPE_MEAL_TYPES).filter(function (mealType) {
+      return RECIPE_MEAL_TYPES[mealType].indexOf(item.id) !== -1;
+    });
+  }
+
+  function renderMealTypeTags(container, item) {
+    container.replaceChildren.apply(container, getRecipeMealTypes(item).map(function (mealType) {
+      const badge = document.createElement("span");
+      badge.className = "appliance-tag";
+      badge.textContent = mealType;
+      return badge;
+    }));
   }
 
   function makeRecipeDetailButton(item) {
@@ -192,6 +225,12 @@
 
     const text = document.createElement("p");
     text.textContent = item.description;
+    const applianceTags = document.createElement("div");
+    applianceTags.className = "recipe-appliance-tags";
+    renderApplianceTags(applianceTags, item);
+    const mealTypeTags = document.createElement("div");
+    mealTypeTags.className = "recipe-appliance-tags";
+    renderMealTypeTags(mealTypeTags, item);
 
     const isSaved = savedIds.indexOf(item.id) !== -1;
     const button = document.createElement("button");
@@ -207,7 +246,7 @@
     actions.className = "recipe-card-actions";
     actions.append(makeRecipeDetailButton(item), button);
 
-    card.append(tag, title, text, actions);
+    card.append(tag, title, text, applianceTags, mealTypeTags, actions);
     return card;
   }
 
@@ -221,17 +260,55 @@
     renderListings();
   }
 
+  function getSelectedAppliances() {
+    return applianceFilters.filter(function (filter) {
+      return filter.checked;
+    }).map(function (filter) {
+      return filter.value;
+    });
+  }
+
+  function getSelectedMealTypes() {
+    return mealTypeFilters.filter(function (filter) {
+      return filter.checked;
+    }).map(function (filter) {
+      return filter.value;
+    });
+  }
+
+  function recipeMatchesMealTypes(item, selectedMealTypes) {
+    if (selectedMealTypes.length === 0) {
+      return true;
+    }
+    return getRecipeMealTypes(item).some(function (mealType) {
+      return selectedMealTypes.indexOf(mealType) !== -1;
+    });
+  }
+
+  function recipeMatchesAppliances(item, selectedAppliances) {
+    const recipeAppliances = RECIPE_APPLIANCES[item.id] || [];
+    return recipeAppliances.indexOf("No-cook") !== -1 ||
+      recipeAppliances.some(function (appliance) {
+        return selectedAppliances.indexOf(appliance) !== -1;
+      });
+  }
+
   function renderListings() {
     const query = searchBox.value.trim().toLowerCase();
+    const selectedAppliances = getSelectedAppliances();
+    const selectedMealTypes = getSelectedMealTypes();
     const matches = LISTINGS.filter(function (item) {
-      const text = (item.name + " " + item.category + " " + item.description).toLowerCase();
-      return text.indexOf(query) !== -1;
+      const text = (item.name + " " + item.category + " " + item.description + " " + getRecipeMealTypes(item).join(" ")).toLowerCase();
+      return text.indexOf(query) !== -1 &&
+        recipeMatchesAppliances(item, selectedAppliances) &&
+        recipeMatchesMealTypes(item, selectedMealTypes);
     });
 
     grid.replaceChildren.apply(grid, matches.map(function (item) {
       return makeCard(item, false);
     }));
     emptyMessage.hidden = matches.length > 0;
+    emptyMessage.textContent = "Nothing matches your search and selected filters.";
     savedCount.textContent = savedIds.length === 0
       ? "Tap Save on anything you like."
       : "You've saved " + savedIds.length + " item(s) on this device.";
@@ -239,6 +316,25 @@
     renderHomeFeatured();
     renderSavedRecipes();
   }
+
+  applianceFilters.forEach(function (filter) {
+    filter.addEventListener("change", renderListings);
+  });
+  mealTypeFilters.forEach(function (filter) {
+    filter.addEventListener("change", renderListings);
+  });
+  clearMealTypeFiltersButton.addEventListener("click", function () {
+    mealTypeFilters.forEach(function (filter) {
+      filter.checked = false;
+    });
+    renderListings();
+  });
+  allAppliancesButton.addEventListener("click", function () {
+    applianceFilters.forEach(function (filter) {
+      filter.checked = true;
+    });
+    renderListings();
+  });
 
   function renderHomeFeatured() {
     const featuredIds = [1, 5, 10];
@@ -265,9 +361,9 @@
     "Produce": ["apple", "apricot", "artichoke", "asparagus", "avocado", "banana", "basil", "beet", "bell pepper", "blackberry", "blueberry", "broccoli", "brussels sprout", "butternut squash", "cabbage", "carrot", "cauliflower", "celery", "cherry", "cilantro", "clementine", "coconut", "corn", "cucumber", "eggplant", "garlic", "grape", "green bean", "jalapeno", "kale", "leek", "lettuce", "lemon", "lime", "mango", "mushroom", "nectarine", "onion", "orange", "parsley", "peach", "pear", "peas", "pineapple", "plum", "potato", "radish", "raspberry", "spinach", "squash", "strawberry", "sweet potato", "tomato", "zucchini", "mixed vegetables"],
     "Meat & seafood": ["bacon", "beef", "chicken", "cod", "ham", "lamb", "pork", "salmon", "sausage", "shrimp", "steak", "tilapia", "tuna", "turkey"],
     "Dairy & eggs": ["butter", "cheddar", "cheese", "cottage cheese", "cream", "egg", "feta", "goat cheese", "milk", "mozzarella", "parmesan", "sour cream", "yogurt"],
-    "Bakery & grains": ["bagel", "baguette", "bread", "bun", "cereal", "cracker", "flour", "muffin", "noodle", "oat", "pasta", "pita", "pizza dough", "quinoa", "rice", "roll", "tortilla", "wrap"],
+    "Bakery & grains": ["bagel", "baguette", "bread", "bun", "cereal", "couscous", "cracker", "flour", "gnocchi", "muffin", "noodle", "oat", "pasta", "pita", "pizza dough", "quinoa", "rice", "roll", "tortilla", "wrap"],
     "Frozen": ["frozen", "ice cream"],
-    "Pantry & canned": ["baking powder", "baking soda", "black beans", "beans", "broth", "canned", "chickpeas", "coffee", "coconut milk", "curry powder", "dried herbs", "honey", "jam", "jelly", "lentils", "maple syrup", "mayonnaise", "mustard", "nuts", "oil", "peanut butter", "pickles", "pepper", "salt", "salsa", "soup", "sugar", "tea", "tomato sauce", "vinegar", "water", "caesar dressing", "soy sauce"]
+    "Pantry & canned": ["baking powder", "baking soda", "black beans", "beans", "broth", "canned", "chickpeas", "chili powder", "coffee", "coconut milk", "curry powder", "dried herbs", "honey", "jam", "jelly", "lentils", "maple syrup", "mayonnaise", "mustard", "nuts", "oil", "olive", "peanut butter", "pickles", "pepper", "salt", "salsa", "soup", "sugar", "tea", "tomato sauce", "vinegar", "water", "caesar dressing", "soy sauce"]
   };
 
   function getGroceryCategory(item) {
@@ -435,6 +531,9 @@
     });
     const haveText = document.createElement("p");
     haveText.textContent = "You have: " + matched.join(", ");
+    const applianceTags = document.createElement("div");
+    applianceTags.className = "recipe-appliance-tags";
+    renderApplianceTags(applianceTags, item);
 
     const shoppingTitle = document.createElement("h3");
     shoppingTitle.textContent = "Shopping list";
@@ -465,12 +564,17 @@
       });
       actions.appendChild(addButton);
     }
-    card.append(title, haveText, shoppingTitle, shoppingList, actions);
+    const mealTypeTags = document.createElement("div");
+    mealTypeTags.className = "recipe-appliance-tags";
+    renderMealTypeTags(mealTypeTags, item);
+    card.append(title, haveText, applianceTags, mealTypeTags, shoppingTitle, shoppingList, actions);
     return card;
   }
 
   ingredientsForm.addEventListener("submit", function (event) {
     event.preventDefault();
+    const selectedAppliances = getSelectedAppliances();
+    const selectedMealTypes = getSelectedMealTypes();
     const availableIngredients = new Set(
       ingredientsInput.value
         .split(",")
@@ -484,7 +588,11 @@
         }).length;
         return { item: item, matchCount: matchCount };
       })
-      .filter(function (result) { return result.matchCount > 0; })
+      .filter(function (result) {
+        return result.matchCount > 0 &&
+          recipeMatchesAppliances(result.item, selectedAppliances) &&
+          recipeMatchesMealTypes(result.item, selectedMealTypes);
+      })
       .sort(function (a, b) { return b.matchCount - a.matchCount; });
 
     recipeResults.replaceChildren();
