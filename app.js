@@ -110,7 +110,9 @@
   const deliveryItemCount = document.getElementById("delivery-item-count");
   const deliveryForm = document.getElementById("delivery-form");
   const deliveryName = document.getElementById("delivery-name");
+  const deliveryAddress = document.getElementById("delivery-address");
   const deliveryCity = document.getElementById("delivery-city");
+  const deliveryPostal = document.getElementById("delivery-postal");
   const deliveryConfirmation = document.getElementById("delivery-confirmation");
   const deliveryConfirmationMessage = document.getElementById("delivery-confirmation-message");
   const deliveryDoneButton = document.getElementById("delivery-done-button");
@@ -353,8 +355,32 @@
 
   orderDeliveryButton.addEventListener("click", openDeliveryCheckout);
 
+  function validateDeliveryAddress() {
+    const addressIsFormatted = /^\d+[A-Za-z]?(?:[-/]\d+[A-Za-z]?)?\s+[A-Za-z][A-Za-z0-9\s.'#/-]*$/.test(deliveryAddress.value.trim());
+    const postalCodeIsFormatted = /^(?:[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d|\d{5}(?:-\d{4})?)$/.test(deliveryPostal.value.trim());
+
+    deliveryAddress.setCustomValidity(deliveryAddress.value.trim() && !addressIsFormatted
+      ? "Enter a street number and street name, such as 123 Main Street."
+      : "");
+    deliveryPostal.setCustomValidity(deliveryPostal.value.trim() && !postalCodeIsFormatted
+      ? "Enter a Canadian postal code (A1A 1A1) or U.S. ZIP code (12345 or 12345-6789)."
+      : "");
+  }
+
+  deliveryAddress.addEventListener("input", validateDeliveryAddress);
+  deliveryPostal.addEventListener("input", validateDeliveryAddress);
+
   deliveryForm.addEventListener("submit", function (event) {
     event.preventDefault();
+    validateDeliveryAddress();
+    if (!deliveryAddress.checkValidity()) {
+      deliveryAddress.reportValidity();
+      return;
+    }
+    if (!deliveryPostal.checkValidity()) {
+      deliveryPostal.reportValidity();
+      return;
+    }
     deliveryConfirmationMessage.textContent = "Thanks, " + deliveryName.value.trim() + "! Your demo delivery is set for " +
       deliveryCity.value.trim() + ". No real groceries were ordered or delivered.";
     deliveryForm.hidden = true;

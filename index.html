@@ -251,7 +251,8 @@
       </label>
       <label class="search" for="delivery-address">
         <span>Street address</span>
-        <input id="delivery-address" name="address" autocomplete="street-address" required>
+        <input id="delivery-address" name="address" autocomplete="street-address" placeholder="123 Main Street" pattern="\d+[A-Za-z]?(?:[-/]\d+[A-Za-z]?)?\s+[A-Za-z][A-Za-z0-9\s.'#/-]*" title="Enter a street number followed by a street name, such as 123 Main Street." required>
+        <small class="field-help">Include a street number and street name, for example 123 Main Street.</small>
       </label>
       <div class="delivery-address-row">
         <label class="search" for="delivery-city">
@@ -260,7 +261,8 @@
         </label>
         <label class="search" for="delivery-postal">
           <span>Postal / ZIP code</span>
-          <input id="delivery-postal" name="postal" autocomplete="postal-code" required>
+          <input id="delivery-postal" name="postal" autocomplete="postal-code" placeholder="A1A 1A1 or 12345" pattern="(?:[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d|\d{5}(?:-\d{4})?)" title="Enter a Canadian postal code (A1A 1A1) or U.S. ZIP code (12345 or 12345-6789)." required>
+          <small class="field-help">Use Canadian format A1A 1A1 or U.S. ZIP format 12345.</small>
         </label>
       </div>
       <label class="search" for="delivery-window">
