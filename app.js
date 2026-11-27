@@ -258,26 +258,82 @@
     savedEmpty.hidden = savedRecipes.length > 0;
   }
 
+  const groceryCategoryOrder = ["Produce", "Meat & seafood", "Dairy & eggs", "Bakery & grains", "Frozen", "Pantry & canned", "Other"];
+  const groceryCategoryKeywords = {
+    "Produce": ["apple", "apricot", "artichoke", "asparagus", "avocado", "banana", "basil", "beet", "bell pepper", "blackberry", "blueberry", "broccoli", "brussels sprout", "butternut squash", "cabbage", "carrot", "cauliflower", "celery", "cherry", "cilantro", "clementine", "coconut", "corn", "cucumber", "eggplant", "garlic", "grape", "green bean", "jalapeno", "kale", "leek", "lettuce", "lemon", "lime", "mango", "mushroom", "nectarine", "onion", "orange", "parsley", "peach", "pear", "peas", "pineapple", "plum", "potato", "radish", "raspberry", "spinach", "squash", "strawberry", "sweet potato", "tomato", "zucchini", "mixed vegetables"],
+    "Meat & seafood": ["bacon", "beef", "chicken", "cod", "ham", "lamb", "pork", "salmon", "sausage", "shrimp", "steak", "tilapia", "tuna", "turkey"],
+    "Dairy & eggs": ["butter", "cheddar", "cheese", "cottage cheese", "cream", "egg", "feta", "goat cheese", "milk", "mozzarella", "parmesan", "sour cream", "yogurt"],
+    "Bakery & grains": ["bagel", "baguette", "bread", "bun", "cereal", "cracker", "flour", "muffin", "noodle", "oat", "pasta", "pita", "pizza dough", "quinoa", "rice", "roll", "tortilla", "wrap"],
+    "Frozen": ["frozen", "ice cream"],
+    "Pantry & canned": ["baking powder", "baking soda", "black beans", "beans", "broth", "canned", "chickpeas", "coffee", "coconut milk", "curry powder", "dried herbs", "honey", "jam", "jelly", "lentils", "maple syrup", "mayonnaise", "mustard", "nuts", "oil", "peanut butter", "pickles", "pepper", "salt", "salsa", "soup", "sugar", "tea", "tomato sauce", "vinegar", "water", "caesar dressing", "soy sauce"]
+  };
+
+  function getGroceryCategory(item) {
+    const normalized = item.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    if (["canned", "tomato sauce", "coconut milk", "peanut butter", "almond butter", "broth", "stock", "potato chips"].some(function (keyword) {
+      return normalized.indexOf(keyword) !== -1;
+    })) {
+      return "Pantry & canned";
+    }
+    if (normalized.indexOf("frozen") !== -1 || normalized.indexOf("ice cream") !== -1) {
+      return "Frozen";
+    }
+    return groceryCategoryOrder.find(function (category) {
+      return (groceryCategoryKeywords[category] || []).some(function (keyword) {
+        const variants = [keyword, keyword + "s", keyword + "es"];
+        if (keyword.endsWith("y")) {
+          variants.push(keyword.slice(0, -1) + "ies");
+        }
+        const paddedItem = " " + normalized + " ";
+        return variants.some(function (variant) {
+          return paddedItem.indexOf(" " + variant + " ") !== -1;
+        });
+      });
+    }) || "Other";
+  }
+
   function renderGroceryList() {
     groceryList.replaceChildren();
+    const groupedItems = {};
+    groceryCategoryOrder.forEach(function (category) {
+      groupedItems[category] = [];
+    });
     groceryItems.forEach(function (item, index) {
-      const listItem = document.createElement("li");
-      const name = document.createElement("span");
-      name.textContent = item;
+      groupedItems[getGroceryCategory(item)].push({ item: item, index: index });
+    });
 
-      const removeButton = document.createElement("button");
-      removeButton.type = "button";
-      removeButton.className = "button secondary";
-      removeButton.textContent = "Remove";
-      removeButton.setAttribute("aria-label", "Remove " + item + " from grocery list");
-      removeButton.addEventListener("click", function () {
-        groceryItems.splice(index, 1);
-        storage.set("groceryItems", groceryItems);
-        renderGroceryList();
+    groceryCategoryOrder.forEach(function (category) {
+      if (groupedItems[category].length === 0) {
+        return;
+      }
+
+      const headingItem = document.createElement("li");
+      headingItem.className = "grocery-category";
+      const heading = document.createElement("h3");
+      heading.textContent = category;
+      headingItem.appendChild(heading);
+      groceryList.appendChild(headingItem);
+
+      groupedItems[category].forEach(function (entry) {
+        const listItem = document.createElement("li");
+        listItem.className = "grocery-item";
+        const name = document.createElement("span");
+        name.textContent = entry.item;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "button secondary";
+        removeButton.textContent = "Remove";
+        removeButton.setAttribute("aria-label", "Remove " + entry.item + " from grocery list");
+        removeButton.addEventListener("click", function () {
+          groceryItems.splice(entry.index, 1);
+          storage.set("groceryItems", groceryItems);
+          renderGroceryList();
+        });
+
+        listItem.append(name, removeButton);
+        groceryList.appendChild(listItem);
       });
-
-      listItem.append(name, removeButton);
-      groceryList.appendChild(listItem);
     });
     groceryEmpty.hidden = groceryItems.length > 0;
     orderDeliveryButton.hidden = groceryItems.length === 0;
@@ -331,7 +387,7 @@
 
   groceryForm.addEventListener("submit", function (event) {
     event.preventDefault();
-    addGroceryItems([groceryInput.value]);
+    addGroceryItems(groceryInput.value.split(","));
     groceryInput.value = "";
     groceryInput.focus();
   });
