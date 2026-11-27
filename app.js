@@ -31,7 +31,14 @@
     }
   };
 
-  let savedIds = storage.get("savedIds", []);
+  const savedRecipesStorageKey = "quickbite.savedRecipeIds.v2";
+  let savedIds = storage.get(savedRecipesStorageKey, []);
+  if (!Array.isArray(savedIds)) {
+    savedIds = [];
+  }
+  savedIds = savedIds.filter(function (id) {
+    return LISTINGS.some(function (item) { return item.id === id; });
+  });
   let groceryItems = storage.get("groceryItems", []);
   if (!Array.isArray(groceryItems)) {
     groceryItems = [];
@@ -82,9 +89,13 @@
   //    as text — a basic security habit.
   // ----------------------------------------------------------
   const grid = document.getElementById("listing-grid");
+  const homeFeaturedGrid = document.getElementById("home-featured");
+  const savedGrid = document.getElementById("saved-grid");
+  const savedEmpty = document.getElementById("saved-empty");
   const searchBox = document.getElementById("search-box");
   const emptyMessage = document.getElementById("empty-message");
   const savedCount = document.getElementById("saved-count");
+  const savedViewLink = document.getElementById("saved-view-link");
   const ingredientsForm = document.getElementById("ingredients-form");
   const ingredientsInput = document.getElementById("ingredients-input");
   const recipeResults = document.getElementById("recipe-results");
@@ -112,7 +123,7 @@
     card.appendChild(credit);
   }
 
-  function makeCard(item) {
+  function makeCard(item, savedView) {
     const card = document.createElement("article");
     card.className = "card";
 
@@ -132,7 +143,7 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = "button secondary";
-    button.textContent = isSaved ? "Saved ✓" : "Save";
+    button.textContent = savedView ? "Remove from saved" : (isSaved ? "Saved ✓" : "Save");
     button.setAttribute("aria-pressed", isSaved ? "true" : "false");
     button.addEventListener("click", function () {
       toggleSaved(item.id);
@@ -148,7 +159,7 @@
     } else {
       savedIds = savedIds.filter(function (savedId) { return savedId !== id; });
     }
-    storage.set("savedIds", savedIds);
+    storage.set(savedRecipesStorageKey, savedIds);
     renderListings();
   }
 
@@ -159,11 +170,36 @@
       return text.indexOf(query) !== -1;
     });
 
-    grid.replaceChildren.apply(grid, matches.map(makeCard));
+    grid.replaceChildren.apply(grid, matches.map(function (item) {
+      return makeCard(item, false);
+    }));
     emptyMessage.hidden = matches.length > 0;
     savedCount.textContent = savedIds.length === 0
       ? "Tap Save on anything you like."
       : "You've saved " + savedIds.length + " item(s) on this device.";
+    savedViewLink.hidden = savedIds.length === 0;
+    renderHomeFeatured();
+    renderSavedRecipes();
+  }
+
+  function renderHomeFeatured() {
+    const featuredIds = [1, 5, 10];
+    const featuredRecipes = LISTINGS.filter(function (item) {
+      return featuredIds.indexOf(item.id) !== -1;
+    });
+    homeFeaturedGrid.replaceChildren.apply(homeFeaturedGrid, featuredRecipes.map(function (item) {
+      return makeCard(item, false);
+    }));
+  }
+
+  function renderSavedRecipes() {
+    const savedRecipes = LISTINGS.filter(function (item) {
+      return savedIds.indexOf(item.id) !== -1;
+    });
+    savedGrid.replaceChildren.apply(savedGrid, savedRecipes.map(function (item) {
+      return makeCard(item, true);
+    }));
+    savedEmpty.hidden = savedRecipes.length > 0;
   }
 
   function renderGroceryList() {

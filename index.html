@@ -18,6 +18,7 @@
     <nav aria-label="Main">
       <a href="#home">Home</a>
       <a href="#explore">Explore</a>
+      <a href="#saved">Saved recipes</a>
       <a href="#about">About</a>
     </nav>
   </header>
@@ -29,28 +30,62 @@
          ======================================================= -->
     <section id="home" data-view>
       <div class="hero">
-        <p class="eyebrow">Recipe generator</p>
-        <h1 id="tagline">Turn the ingredients you already have into meals.</h1>
-        <p class="lead" id="pitch">
-          QuickBite helps adults 18+ decide what to cook by turning ingredients from their fridge and pantry into recipe suggestions and a shopping list for anything missing.
-        </p>
-        <a class="button" href="#explore">Explore recipes</a>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Your kitchen, reimagined</p>
+          <h1 id="tagline">Make something delicious with what you have.</h1>
+          <p class="lead" id="pitch">
+            Add your fridge and pantry ingredients. QuickBite finds recipes you can make and adds missing items to your shopping list.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#explore">Find tonight’s meal <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#explore">Browse all recipes</a>
+          </div>
+          <p class="hero-note">For everyday cooks 18+ <span aria-hidden="true">·</span> 30 easy meal ideas</p>
+        </div>
+        <div class="hero-visual">
+          <img
+            src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&amp;fit=crop&amp;w=1000&amp;h=1100&amp;q=88"
+            alt="A colorful bowl of fresh vegetables, chickpeas, and greens"
+            fetchpriority="high">
+          <div class="hero-sticker" aria-label="Good food, less guesswork">
+            <span aria-hidden="true">✦</span>
+            <span>Good food,<br>less guesswork</span>
+          </div>
+        </div>
       </div>
 
+      <div class="section-heading">
+        <p class="eyebrow">The easy way to dinner</p>
+        <h2>From “what should I make?” to “that was delicious.”</h2>
+      </div>
       <div class="steps">
         <div class="card">
-          <h2>1. Add your ingredients</h2>
+          <span class="step-number">01</span>
+          <h3>Add what you have</h3>
           <p>Enter what you currently have in your fridge and pantry.</p>
         </div>
         <div class="card">
-          <h2>2. Get meal ideas</h2>
+          <span class="step-number">02</span>
+          <h3>Find your next favorite</h3>
           <p>See recipes matched to the ingredients you already own.</p>
         </div>
         <div class="card">
-          <h2>3. Shop for what is missing</h2>
+          <span class="step-number">03</span>
+          <h3>Shop only for the extras</h3>
           <p>QuickBite creates a shopping list so you can finish any meal.</p>
         </div>
       </div>
+
+      <section class="featured-section" aria-labelledby="featured-heading">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">A little inspiration</p>
+            <h2 id="featured-heading">What sounds good tonight?</h2>
+          </div>
+          <a class="text-link" href="#explore">See all recipes <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="grid" id="home-featured"></div>
+      </section>
     </section>
 
     <!-- =======================================================
@@ -90,8 +125,16 @@
       </label>
 
       <p class="muted" id="saved-count"></p>
+      <a id="saved-view-link" href="#saved" hidden>View saved recipes</a>
       <div class="grid" id="listing-grid"></div>
       <p class="empty" id="empty-message" hidden>Nothing matches your search.</p>
+    </section>
+
+    <section id="saved" data-view hidden>
+      <h1>Saved recipes</h1>
+      <p class="muted">Recipes you save will be collected here on this device.</p>
+      <p id="saved-empty" class="empty">You haven't saved any recipes yet. Explore recipes and tap Save to keep one here.</p>
+      <div class="grid" id="saved-grid"></div>
     </section>
 
     <!-- =======================================================

@@ -12,11 +12,27 @@
 
 const STARTUP = {
   name: "QuickBite",
-  tagline: "Turn the ingredients you already have into meals.",
-  pitch: "QuickBite helps adults decide what to cook by turning ingredients from their fridge and pantry into recipe suggestions and a shopping list for anything missing."
+  tagline: "Make something delicious with what you have.",
+  pitch: "Add your fridge and pantry ingredients. QuickBite finds recipes you can make and adds missing items to your shopping list."
 };
 
+function unsplashPhoto(id, alt) {
+  const url = "https://images.unsplash.com/" + id + "?auto=format&fit=crop&w=900&h=600&q=85";
+  return {
+    url: url,
+    alt: alt,
+    credit: "Unsplash",
+    license: "Unsplash License",
+    source: url
+  };
+}
+
 const FOOD_PHOTOS = {
+  brightPasta: unsplashPhoto("photo-1473093295043-cdd812d0e601", "Fresh pasta with tomatoes and herbs"),
+  brightFriedRice: unsplashPhoto("photo-1512058564366-18510be2db19", "Colorful fried rice with vegetables"),
+  brightChickpeaBowl: unsplashPhoto("photo-1512621776951-a57141f2eefd", "Colorful vegetable and chickpea bowl"),
+  brightSalmonBowl: unsplashPhoto("photo-1546069901-ba9599a7e63c", "Grain bowl with vegetables and grilled salmon"),
+  brightPizza: unsplashPhoto("photo-1565299624946-b28f40a0ae38", "Golden vegetable-topped pizza"),
   tomatoPasta: {
     url: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Pasta_al_pomodoro_2.jpg/960px-Pasta_al_pomodoro_2.jpg",
     alt: "Pasta with tomato sauce",
@@ -223,21 +239,21 @@ const FOOD_PHOTOS = {
 };
 
 const LISTINGS = [
-  { id: 1, name: "Pantry Tomato Pasta", category: "Vegetarian", description: "A quick pasta made with pantry tomatoes, herbs, and whatever pasta you have on hand.", ingredients: ["pasta", "canned tomatoes", "garlic", "olive oil", "parmesan", "basil"], photo: FOOD_PHOTOS.tomatoPasta },
+  { id: 1, name: "Pantry Tomato Pasta", category: "Vegetarian", description: "A quick pasta made with pantry tomatoes, herbs, and whatever pasta you have on hand.", ingredients: ["pasta", "canned tomatoes", "garlic", "olive oil", "parmesan", "basil"], photo: FOOD_PHOTOS.brightPasta },
   { id: 2, name: "Chicken Veggie Stir-Fry", category: "High protein", description: "Turns leftover chicken and mixed vegetables into a fast, satisfying stir-fry.", ingredients: ["chicken", "mixed vegetables", "rice", "soy sauce", "garlic"], photo: FOOD_PHOTOS.chickenStirFry },
-  { id: 3, name: "Veggie Fried Rice", category: "Vegetarian", description: "Uses cooked rice and fridge vegetables for an easy meal with optional eggs.", ingredients: ["cooked rice", "mixed vegetables", "eggs", "soy sauce"], photo: FOOD_PHOTOS.vegetableFriedRice },
+  { id: 3, name: "Veggie Fried Rice", category: "Vegetarian", description: "Uses cooked rice and fridge vegetables for an easy meal with optional eggs.", ingredients: ["cooked rice", "mixed vegetables", "eggs", "soy sauce"], photo: FOOD_PHOTOS.brightFriedRice },
   { id: 4, name: "Black Bean Tacos", category: "Budget friendly", description: "Combines beans, salsa, and tortillas with any extra toppings you have available.", ingredients: ["black beans", "tortillas", "salsa", "cheese", "avocado"], photo: FOOD_PHOTOS.blackBeanTacos },
-  { id: 5, name: "Mediterranean Chickpea Bowl", category: "Plant-based", description: "Builds a fresh bowl from chickpeas, grains, vegetables, and a simple dressing.", ingredients: ["chickpeas", "quinoa", "cucumber", "tomato", "feta", "lemon"], photo: FOOD_PHOTOS.chickpeaSalad },
+  { id: 5, name: "Mediterranean Chickpea Bowl", category: "Plant-based", description: "Builds a fresh bowl from chickpeas, grains, vegetables, and a simple dressing.", ingredients: ["chickpeas", "quinoa", "cucumber", "tomato", "feta", "lemon"], photo: FOOD_PHOTOS.brightChickpeaBowl },
   { id: 6, name: "One-Pan Sausage and Vegetables", category: "Weeknight", description: "Roasts sausage and available vegetables together for a low-effort dinner.", ingredients: ["sausage", "potatoes", "broccoli", "olive oil", "garlic"], photo: FOOD_PHOTOS.sausageVegetables },
   { id: 7, name: "Creamy Mushroom Pasta", category: "Comfort food", description: "A cozy, creamy pasta that makes good use of mushrooms and a splash of cream.", ingredients: ["pasta", "mushrooms", "cream", "garlic", "parmesan"], photo: FOOD_PHOTOS.mushroomPasta },
   { id: 8, name: "Spinach and Feta Omelette", category: "Quick and easy", description: "A fluffy omelette filled with greens and salty feta for breakfast or dinner.", ingredients: ["eggs", "spinach", "feta", "milk", "butter"], photo: FOOD_PHOTOS.omelette },
   { id: 9, name: "Buttery Baked Potatoes", category: "Budget friendly", description: "Bake potatoes until fluffy inside, then serve with butter and simple seasonings.", ingredients: ["potatoes", "butter", "salt", "pepper"], photo: FOOD_PHOTOS.bakedPotato },
-  { id: 10, name: "Lemon Garlic Salmon", category: "High protein", description: "A bright, simple salmon dinner with lemon, garlic, and an easy side of rice.", ingredients: ["salmon", "lemon", "garlic", "rice", "olive oil"], photo: FOOD_PHOTOS.salmon },
+  { id: 10, name: "Lemon Garlic Salmon Bowl", category: "High protein", description: "A bright bowl of salmon, vegetables, and rice finished with lemon and garlic.", ingredients: ["salmon", "lemon", "garlic", "rice", "olive oil", "mixed vegetables"], photo: FOOD_PHOTOS.brightSalmonBowl },
   { id: 11, name: "Roasted Veggie Quesadillas", category: "Vegetarian", description: "Crisp tortillas filled with melty cheese and whatever vegetables you have.", ingredients: ["tortillas", "cheese", "bell pepper", "onion", "corn"], photo: FOOD_PHOTOS.quesadilla },
   { id: 12, name: "Coconut Chickpea Curry", category: "Plant-based", description: "A warming pantry curry with chickpeas, coconut milk, and fragrant spices.", ingredients: ["chickpeas", "coconut milk", "curry powder", "canned tomatoes", "rice"], photo: FOOD_PHOTOS.chickpeaCurry },
   { id: 13, name: "Chicken Caesar Wrap", category: "Lunch", description: "Wrap chicken, crisp lettuce, and parmesan in a quick Caesar-style lunch.", ingredients: ["chicken", "tortillas", "lettuce", "parmesan", "caesar dressing"], photo: FOOD_PHOTOS.chickenCaesarWrap },
   { id: 14, name: "Tomato and Lentil Soup", category: "Plant-based", description: "A filling soup made from lentils, tomatoes, broth, and pantry spices.", ingredients: ["lentils", "canned tomatoes", "vegetable broth", "onion", "carrots"], photo: FOOD_PHOTOS.lentilSoup },
-  { id: 15, name: "Pesto Vegetable Pizza", category: "Quick and easy", description: "A speedy pizza topped with pesto, mozzarella, and fresh vegetables.", ingredients: ["pizza dough", "pesto", "mozzarella", "tomato", "spinach"], photo: FOOD_PHOTOS.vegetablePizza },
+  { id: 15, name: "Pesto Vegetable Pizza", category: "Quick and easy", description: "A speedy pizza topped with pesto, mozzarella, and fresh vegetables.", ingredients: ["pizza dough", "pesto", "mozzarella", "tomato", "spinach"], photo: FOOD_PHOTOS.brightPizza },
   { id: 16, name: "Chicken and Vegetable Fried Rice", category: "High protein", description: "Stir-fry chicken, rice, eggs, and vegetables for a fast all-in-one meal.", ingredients: ["cooked rice", "chicken", "mixed vegetables", "eggs", "soy sauce"], photo: FOOD_PHOTOS.chickenRice },
   { id: 17, name: "Tuna Melt Toast", category: "Lunch", description: "Turn canned tuna and bread into a warm, cheesy lunch in minutes.", ingredients: ["tuna", "bread", "cheese", "mayonnaise", "celery"], photo: FOOD_PHOTOS.tunaMelt },
   { id: 18, name: "Greek Chicken Pita", category: "High protein", description: "Stuff pita with chicken, crunchy vegetables, and a tangy yogurt sauce.", ingredients: ["chicken", "pita", "cucumber", "tomato", "yogurt"], photo: FOOD_PHOTOS.greekPita },
@@ -247,7 +263,7 @@ const LISTINGS = [
   { id: 22, name: "Tropical Fruit Overnight Oats", category: "Breakfast", description: "Make a filling breakfast with oats, milk, tropical fruit, and crunchy nuts.", ingredients: ["oats", "milk", "mango", "banana", "nuts", "honey"], photo: FOOD_PHOTOS.oatmeal },
   { id: 23, name: "Quick Shakshuka", category: "Vegetarian", description: "Simmer eggs in a spiced tomato and pepper sauce and serve with bread.", ingredients: ["eggs", "canned tomatoes", "bell pepper", "onion", "bread"], photo: FOOD_PHOTOS.shakshuka },
   { id: 24, name: "Crispy Tofu Rice Bowl", category: "Plant-based", description: "Pair golden tofu and vegetables with rice and a quick soy dressing.", ingredients: ["tofu", "rice", "broccoli", "soy sauce", "carrots"], photo: FOOD_PHOTOS.tofuBowl },
-  { id: 25, name: "Easy Margherita Pizza", category: "Vegetarian", description: "A classic quick pizza with tomato, mozzarella, and fresh basil.", ingredients: ["pizza dough", "tomato sauce", "mozzarella", "basil", "olive oil"], photo: FOOD_PHOTOS.pizza },
+  { id: 25, name: "Easy Margherita Pizza", category: "Vegetarian", description: "A classic quick pizza with tomato, mozzarella, and fresh basil.", ingredients: ["pizza dough", "tomato sauce", "mozzarella", "basil", "olive oil"], photo: FOOD_PHOTOS.brightPizza },
   { id: 26, name: "Turkey and Avocado Sandwich", category: "Lunch", description: "Stack turkey, avocado, and crunchy greens into a satisfying sandwich.", ingredients: ["bread", "turkey", "avocado", "lettuce", "tomato"], photo: FOOD_PHOTOS.turkeyAvocadoSandwich },
   { id: 27, name: "Butternut Squash Soup", category: "Vegetarian", description: "A smooth, comforting soup made with squash, onion, broth, and a little cream.", ingredients: ["butternut squash", "onion", "vegetable broth", "cream", "garlic"], photo: FOOD_PHOTOS.butternutSoup },
   { id: 28, name: "Garlic Butter Shrimp Pasta", category: "High protein", description: "Quick-cooking shrimp and garlic butter turn pasta into a special-feeling meal.", ingredients: ["shrimp", "pasta", "butter", "garlic", "lemon"], photo: FOOD_PHOTOS.shrimpPasta },
