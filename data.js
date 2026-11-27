@@ -11,16 +11,16 @@
 // ============================================================
 
 const STARTUP = {
-  name: "YourStartup",
-  tagline: "One sentence that says what your startup does.",
-  pitch: "Who is your customer, what problem do they have, and why is your solution better than what they use today?"
+  name: "QuickBite",
+  tagline: "Turn the ingredients you already have into meals.",
+  pitch: "QuickBite helps adults decide what to cook by turning ingredients from their fridge and pantry into recipe suggestions and a shopping list for anything missing."
 };
 
 const LISTINGS = [
-  { id: 1, name: "Sample listing A", category: "Category 1", description: "A short description of this item." },
-  { id: 2, name: "Sample listing B", category: "Category 2", description: "A short description of this item." },
-  { id: 3, name: "Sample listing C", category: "Category 1", description: "A short description of this item." },
-  { id: 4, name: "Sample listing D", category: "Category 3", description: "A short description of this item." },
-  { id: 5, name: "Sample listing E", category: "Category 2", description: "A short description of this item." },
-  { id: 6, name: "Sample listing F", category: "Category 3", description: "A short description of this item." }
+  { id: 1, name: "Pantry Tomato Pasta", category: "Vegetarian", description: "A quick pasta made with pantry tomatoes, herbs, and whatever pasta you have on hand." },
+  { id: 2, name: "Chicken Veggie Stir-Fry", category: "High protein", description: "Turns leftover chicken and mixed vegetables into a fast, satisfying stir-fry." },
+  { id: 3, name: "Veggie Fried Rice", category: "Vegetarian", description: "Uses cooked rice and fridge vegetables for an easy meal with optional eggs." },
+  { id: 4, name: "Black Bean Tacos", category: "Budget friendly", description: "Combines beans, salsa, and tortillas with any extra toppings you have available." },
+  { id: 5, name: "Mediterranean Chickpea Bowl", category: "Plant-based", description: "Builds a fresh bowl from chickpeas, grains, vegetables, and a simple dressing." },
+  { id: 6, name: "One-Pan Sausage and Vegetables", category: "Weeknight", description: "Roasts sausage and available vegetables together for a low-effort dinner." }
 ];

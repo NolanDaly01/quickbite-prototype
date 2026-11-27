@@ -16,7 +16,7 @@ Copy this block for each session.
 
 - **Goal for this session:**
 - **Key prompts we gave Copilot** (paste the important ones):
-  1.
+  1.my startup idea is: A recipe generator twhere you upload the ingredients currently in your fridge and pantry to suggest meals and generate a shopping list for missing items. Our customers are anyone who cooks but specifically ages 18+, and the problem we solve is not knowing what meal to make. Update `data.js` and the text in `index.html` so the site describes our startup. Don't change the layout yet.
   2.
 - **What worked:**
 - **What broke, and how we fixed it:**
