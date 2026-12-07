@@ -4,7 +4,7 @@ Keep this up to date as you go — a few lines per work session is enough. It's 
 
 **Team name:** Nolan Daly
 **Startup name:** QuickBite
-**Live site link:** TBD
+**Live site link:** https://nolandaly01.github.io/quickbite-prototype/
 
 ---
 
